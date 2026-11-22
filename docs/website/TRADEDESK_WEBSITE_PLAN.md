@@ -134,3 +134,38 @@ Estimated effort: one working session for 1–6 once the open questions (especia
   - At 375px: no overflow, no CSP violations, no tap targets under 24px.
   - The contact prefill works.
 - **Not tested:** real devices, Lighthouse, and enquiry delivery (P-23 pending).
+
+---
+
+## 9. Assessment: does the page communicate the wedge? (2026-11-22, for P-31)
+
+**Short answer: no.** The page presents TradeDesk as a broad three-part platform. Landed-cost intelligence is visible but isn't the lead.
+
+**Evidence (measured on the built page, 1,518 words):**
+
+| Signal | Count / finding |
+|---|---|
+| "landed" mentions | **9** |
+| inventory / stock mentions | **33** |
+| shipment mentions | 23 |
+| Section headlines mentioning landed cost or quotations | **0 of 9** |
+| Hero proposition | "procurement, inventory and supply-chain intelligence": all three equal |
+| Capabilities section | Three equal-size cards ("Three capabilities. One intelligence layer.") |
+| AI Advisor (to be deferred, P-29) | A full section with its own large headline, ("Ask your business a question") |
+| Problem section | Six fragmented tools; landed cost is one of six |
+| CTA | "Help shape TradeDesk", but doesn't say it's a 20–30-minute conversation and not product access |
+| What works already | The hero dashboard's largest card **is** the quotation comparison, and its worked example ("lowest quote ≠ lowest cost") is the strongest moment on the page |
+
+**Proposed refinements (P-31, only if approved):**
+
+1. **Hero, led by the wedge:** headline idea *"Know what it will really cost before you buy."* The tagline stays; the proposition names landed cost first, then "connected to shipments and stock".
+2. **New section straight after the problem: "The cheapest quote isn't always the cheapest stock."** A large worked example (quote → freight → duties → clearing → estimated landed cost, two suppliers side by side, TZS and USD, clearly labelled sample), plus how the estimate is built and its limits.
+3. **Capabilities re-weighted:**
+   - **Quotation & landed-cost intelligence**, marked *First*, large.
+   - **PO-linked shipments** and **Inventory & working capital**, marked *Connected in the MVP*, smaller, each shown linking back to the purchase.
+4. **AI Advisor and prediction moved into a short roadmap strip:** *Now (validating) → MVP (wedge + connected capabilities) → Later (Business Advisor, prediction).* No dates. The illustrative chat is removed from this page and kept in the repo for later.
+5. **CTA copy:** "Book a 20–30-minute discovery conversation. We're learning how importers buy today; this is not access to the product." Hidden or disabled on the live site until P-23 delivers enquiries.
+6. **Homepage feature lead** rewritten around landed cost; **/products** summary aligned.
+7. **Problem section** kept, with its question changed to "What will this really cost us?"
+
+Estimated effort: about half a session. No design-system changes.
