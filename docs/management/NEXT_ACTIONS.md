@@ -8,6 +8,7 @@ Updated 2026-11-22 (v3, after approval of P-01 to P-18). Owner: **F** = founder,
 0c. **C:** After the choice, run round 2 on the chosen direction: a division page, a case study, contact, mobile.
 0d. **IN PROGRESS:** Astro site in `site/`. Done: homepage, 5 capability pages, case-study layout (3 projects), About, Contact with Netlify Forms form, draft privacy notice, thank-you page. Remaining: Insights (needs real articles), SEO basics (canonical, sitemap, OG image: need domain), Netlify config for `site/`, parity check, switch deployment.
 0f. ~~Approve P-22~~ **COMPLETED 2026-11-22.**
+0h. **F:** Hosting is Vercel (C-13). Decide P-23 (enquiry backend: Vercel route + Resend email).
 0g. **F — launch blockers in the new site:** domain; verified email/WhatsApp (Contact page); privacy notice placeholders (retention period, privacy contact, legal name/address) + legal review; ~~founder quote~~ (received 2026-11-22, on About) + founder photo (About); TZS budget bands (P-11); confirm project stages and SmartSlot/AutoBill facts.
 0e. ~~Approve P-21~~ **COMPLETED 2026-11-22.**
 
@@ -31,7 +32,7 @@ Updated 2026-11-22 (v3, after approval of P-01 to P-18). Owner: **F** = founder,
 11. **C:** ~~git, 404 fix, garage names, About alignment, readability~~ **COMPLETED 2026-11-22** (see WEBSITE_ROADMAP, Phase 0 progress).
 11b. **F:** Decide 0.10: self-host the Inter font, or use the system font stack.
 12. **C:** Capability claims review draft (P-17) once Q4–5 are answered.
-13. **C:** Domain, contact and Netlify Forms once the details exist.
+13. **C:** Domain, contact and the Vercel enquiry backend (P-23) once the details exist.
 
 ## Company foundation (parallel, F-led)
 14. **F:** Confirm registration, TIN, business account.

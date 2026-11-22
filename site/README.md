@@ -30,5 +30,5 @@ Built: homepage, `/capabilities/<slug>` (5, from `src/data/divisions.ts`), `/wor
 
 **Before launch:** fill every `[bracketed]` placeholder and `TODO(founder)` comment (`grep -rn "TODO(founder)\|\[.*to be confirmed" src`), set `site` in `astro.config.mjs`, and add the Netlify build config for this folder.
 
-## Contact form
-Netlify Forms (`data-netlify="true"`, form name `enquiry`, honeypot `company_website`). It only works on a Netlify deploy; locally it correctly reports that it could not confirm sending.
+## Hosting & contact form
+Hosting is **Vercel** (C-13). The form markup still carries Netlify Forms attributes, which do nothing on Vercel: **enquiries cannot be delivered until the backend in P-23 is built** (Vercel route + Resend email). Until then the form correctly reports that it could not confirm sending.

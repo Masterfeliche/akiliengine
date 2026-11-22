@@ -16,7 +16,7 @@ Principles:
 |---|---|---|---|
 | 0.1 | `git init` + first commit of the release as-is | Every later change becomes reviewable and reversible | Approval |
 | 0.2 | Publish an official contact channel (business email on the domain; WhatsApp Business number recommended for Tanzania) | Today a prospect cannot reach the company | **Yes: provide details** |
-| 0.3 | Real form delivery. Recommended: **Netlify Forms** (same origin, so the CSP stays as is; free tier ~100 submissions/month; spam honeypot). Show "sent" only after the server confirms | Blueprint Part 13: never claim a submission succeeded without backend confirmation | Yes: choose host and recipient |
+| 0.3 | Real form delivery. ~~Recommended: Netlify Forms~~ **Hosting is Vercel (C-13); see P-23.** Originally: (same origin, so the CSP stays as is; free tier ~100 submissions/month; spam honeypot). Show "sent" only after the server confirms | Blueprint Part 13: never claim a submission succeeded without backend confirmation | Yes: choose host and recipient |
 | 0.4 | Update the privacy notice for form submissions (what is collected, who receives it, retention). Check against Tanzania's Personal Data Protection Act 2022 *(ASSUMPTION: applicability to be confirmed with a lawyer)* | Legal and trust | Yes: review |
 | 0.5 | Domain → canonical tags, absolute `og:url`, a 1200×630 `og:image`, `sitemap.xml`, `Sitemap:` in robots.txt | SEO and link previews on WhatsApp/LinkedIn | Yes: domain |
 | 0.6 | Fix `404.html` to use root-relative asset paths | Unstyled 404 on nested URLs | No |
