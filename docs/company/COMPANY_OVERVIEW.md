@@ -32,7 +32,7 @@ Statements taken from the blueprint are **CONFIRMED**. Advisor interpretation is
 |---|---|---|
 | Akili Studio | Design & digital experiences | Product discovery, UX/UI, design systems, brand and web, frontend experience |
 | Akili Systems | Software & platform engineering | Custom software, SaaS, APIs, payments, integrations, modernisation, support |
-| Akili AI | AI & automation | Agents, assistants, RAG, ML, document intelligence, automation, used only where value is measurable |
+| Akili AI (public name since 2026-11-22: **AI & Automation Engineering**, P-30) | AI & automation | Agents, assistants, RAG, ML, document intelligence, automation, used only where value is measurable |
 | Akili Secure | Cybersecurity & digital trust | Authorized testing, secure architecture, DevSecOps, AI/LLM security, awareness. **A core pillar, not an add-on** |
 | Akili Edge | IoT & embedded | ESP32/sensors, firmware, monitoring, edge computing, industrial automation |
 

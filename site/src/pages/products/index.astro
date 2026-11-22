@@ -7,13 +7,13 @@ import DeskDashboard from '../../components/tradedesk/DeskDashboard.astro';
 import { platform, tradedesk as td } from '../../data/products';
 ---
 <BaseLayout title="Products · Akili Intelligence | AkiliEngine" description={platform.summary}>
-  <PageHeader crumbs={[{ label: 'Home', href: '/' }, { label: 'Products' }]} label={`Products · ${platform.name}`} title="Business decision intelligence, built by AkiliEngine." intro={platform.summary} />
+  <PageHeader crumbs={[{ label: 'Home', href: '/' }, { label: 'Products' }]} label={`Proprietary products · ${platform.name}`} title="Business decision intelligence, built by AkiliEngine." intro={platform.summary} />
 
   <section class="wrap py-10">
     <div class="tree" aria-label="Product hierarchy">
       <div><span class="mono-label">Company</span><strong>AkiliEngine</strong><small>Engineering Intelligence. Securing the Future.</small></div>
       <span class="arrow" aria-hidden="true">→</span>
-      <div><span class="mono-label">Platform</span><strong>{platform.name}</strong><small>{platform.kind}</small></div>
+      <div><span class="mono-label">Proprietary products</span><strong>{platform.name}</strong><small>{platform.kind}</small></div>
       <span class="arrow" aria-hidden="true">→</span>
       <div class="hl"><span class="mono-label">Product 01</span><strong>Akili TradeDesk</strong><small>{td.statusLabel}</small></div>
     </div>
@@ -25,7 +25,7 @@ import { platform, tradedesk as td } from '../../data/products';
       <div>
         <p class="mono-label">[ Product 01 ]</p>
         <h2>Akili TradeDesk</h2>
-        <p class="tagline">{td.tagline}</p>
+        <p class="tagline">{td.claim}</p>
         <p class="lead">{td.proposition}</p>
         <div class="mt-6 flex flex-wrap items-center gap-5"><span class="status-tag">{td.statusLabel}</span><StageTracker current={td.stage} /></div>
         <span class="bracket mt-8">Explore TradeDesk →</span>

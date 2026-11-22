@@ -9,7 +9,7 @@ const { mode } = Astro.props;
   <svg viewBox="0 0 600 400" preserveAspectRatio="none" class="lines">
     {[[90, 70], [300, 40], [510, 70], [510, 330], [300, 360], [90, 330]].map(([x, y]) => <line x1={x} y1={y} x2="300" y2="200" />)}
   </svg>
-  <div class="core">{mode === 'connected' ? <span><b>TradeDesk</b><small>One connected view</small></span> : <span><b>?</b><small>What should we buy, from whom, and when?</small></span>}</div>
+  <div class="core">{mode === 'connected' ? <span><b>TradeDesk</b><small>One connected view</small></span> : <span><b>?</b><small>What will this really cost us?</small></span>}</div>
   {tradedesk.fragments.map((f, i) => <div class={`node n${i}`}><strong>{f.label}</strong><small>{f.detail}</small></div>)}
 </div>
 

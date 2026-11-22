@@ -22,7 +22,7 @@ export const nav = [
 export const divisions = [
   { no: '01', key: 'Studio', name: 'Akili Studio', short: 'Experience design', body: 'Product discovery, UX/UI and design systems.' },
   { no: '02', key: 'Systems', name: 'Akili Systems', short: 'Business platforms', body: 'Business systems, APIs, payment integrations and SaaS platforms.' },
-  { no: '03', key: 'AI', name: 'Akili AI', short: 'Intelligent operations', body: 'Automation, document intelligence and assistants where they add measurable value.' },
+  { no: '03', key: 'AI', name: 'AI & Automation Engineering', short: 'Intelligent operations', body: 'Automation, document intelligence and assistants where they add measurable value.' },
   { no: '04', key: 'Secure', name: 'Akili Secure', short: 'Security by default', body: 'Secure delivery on every project; authorized, scoped testing on request.' },
   { no: '05', key: 'Edge', name: 'Akili Edge', short: 'Connected devices', body: 'IoT, embedded systems and monitoring that connect to your software.' },
 ] as const;

@@ -84,7 +84,7 @@ export const divisionPages: Division[] = [
     useCases: [{ title: 'Operations dashboards', body: 'Owner and manager views that answer “where do we stand today?”.' }, { title: 'Customer-facing flows', body: 'Bookings, invoices and payments that work on low-end phones.' }],
   },
   {
-    slug: 'ai', no: '03', key: 'AI', name: 'Akili AI',
+    slug: 'ai', no: '03', key: 'AI', name: 'AI & Automation Engineering',
     tagline: 'Intelligence where it measurably helps.',
     intro: 'We apply AI and automation to specific, measurable problems (fewer manual steps, faster answers, better decisions) with human review, access control and evaluation built in.',
     problems: ['Staff retype information from documents into systems.', 'Answers are buried in files nobody can search.', 'Repetitive follow-ups consume hours every week.'],

@@ -169,3 +169,34 @@ Estimated effort: one working session for 1–6 once the open questions (especia
 7. **Problem section** kept, with its question changed to "What will this really cost us?"
 
 Estimated effort: about half a session. No design-system changes.
+
+---
+
+## 10. Wedge refinement implemented (2026-11-22, P-28–P-31 confirmed)
+
+**Page changes:**
+- **Hero:** "Know what it will really cost before you buy." with the tagline kept, a wedge-led proposition, and the CTA note "A 20–30-minute discovery conversation… This is not access to the product."
+- **New `#landed-cost` section:** "The cheapest quote isn't always the cheapest stock", with a two-supplier worked example. Supplier B has the lowest quote but the higher estimated landed cost (USD 2,810 vs 2,675; Δ USD 135 ≈ TZS 351,000). It shows how the estimate is built, plus its limits.
+- **Capabilities:** quotation & landed cost marked **First**; PO-linked shipments and inventory & working capital marked **Connected in the MVP**.
+- **Advisor:** the section and illustrative chat were removed from the page (the component stays in the repo for later). The advisor appears only in the **Now → MVP → Later** roadmap.
+- **Problem section:** now asks "What will this really cost us?".
+- **Elsewhere:** the homepage feature and `/products` lead with landed cost; `/products` labels the platform as "Proprietary products"; the contact option is now "Akili TradeDesk: discovery conversation".
+
+**Rename (P-30):** "Akili AI" → **AI & Automation Engineering** across the site (URL `/capabilities/ai` unchanged). Visual note: the longer name wraps to two lines on the homepage capability tile.
+
+**Measured change on the page:**
+
+| | Before | After |
+|---|---|---|
+| "landed" | 9 | 19 |
+| "quot" | 13 | 27 |
+| inventory/stock | 33 | 20 |
+| advisor | 4 | 2 |
+| headlines on cost/quotes | 0/9 | 3/9 |
+
+**Verified:**
+- Build passes (17 pages); 54 links OK.
+- One `<h1>` and the CSP on every page; no inline styles; every illustration labelled; no "Akili AI" left.
+- At 375px: no overflow, no CSP violations, no small tap targets.
+
+**P-28 launch rule:** the TradeDesk CTA must not be published until enquiry delivery works (P-23).

@@ -1,0 +1,68 @@
+---
+// Wedge worked example (P-31): two suppliers, quote vs estimated landed cost. SAMPLE DATA from products.ts.
+// Bars are SVG (widths as attributes), so no inline style attributes are needed under the strict CSP.
+import { tradedesk } from '../../data/products';
+const ex = tradedesk.landedExample;
+const fmt = (n: number) => n.toLocaleString('en-US');
+const tzsM = (usd: number) => (usd * ex.rate / 1_000_000).toFixed(2);
+const rows = ex.suppliers.map((s) => {
+  const total = s.lines.reduce((a, [, v]) => a + v, 0);
+  return { ...s, quote: s.lines[0][1], total, perUnit: (total / ex.units).toFixed(2), quotePerUnit: (s.lines[0][1] / ex.units).toFixed(2) };
+});
+const max = Math.max(...rows.map((r) => r.total));
+const lowestQuote = rows.reduce((a, b) => (b.quote < a.quote ? b : a)).name;
+const lowestLanded = rows.reduce((a, b) => (b.total < a.total ? b : a)).name;
+const diff = Math.abs(rows[0].total - rows[1].total);
+const shades = ['#aab2bc', '#ff824d', '#438dff', '#6b7480'];
+---
+<figure class="ex" aria-labelledby="ex-cap">
+  <div class="legend" aria-hidden="true">{ex.suppliers[0].lines.map(([label], i) => <span><i class={`sw sw${i}`}></i>{label}</span>)}</div>
+  <div class="cols">
+    {rows.map((r) => (
+      <div class={`sup ${r.name === lowestLanded ? 'win' : ''}`}>
+        <div class="head">
+          <strong>{r.name}</strong>
+          {r.name === lowestQuote && <span class="flag q">Lowest quote</span>}
+          {r.name === lowestLanded && <span class="flag l">Lowest est. landed cost</span>}
+        </div>
+        <svg class="bar" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+          {(() => { let x = 0; return r.lines.map(([, v], i) => { const w = (v / max) * 300; const rect = <rect x={x} y="0" width={Math.max(w - 1, 0)} height="18" fill={shades[i]} />; x += w; return rect; }); })()}
+        </svg>
+        <dl>
+          {r.lines.map(([label, v]) => <div><dt>{label}</dt><dd>USD {fmt(v)}</dd></div>)}
+          <div class="tot"><dt>Estimated landed cost</dt><dd>USD {fmt(r.total)}<small>≈ TZS {tzsM(r.total)}M</small></dd></div>
+          <div class="unit"><dt>Per unit: quoted → est. landed</dt><dd>USD {r.quotePerUnit} → {r.perUnit}</dd></div>
+        </dl>
+      </div>
+    ))}
+  </div>
+  <p class="verdict">On this sample order, the lower quote costs about <b>USD {fmt(diff)}</b> (≈ TZS {fmt(diff * ex.rate)}) <b>more</b> once it reaches the store.</p>
+  <figcaption id="ex-cap" class="cap">Illustrative · sample data · {ex.units} units of “Product 104” · sample rate 1 USD = {fmt(ex.rate)} TZS</figcaption>
+</figure>
+
+<style>
+  .ex { margin: 0; border: 1px solid var(--border); border-radius: 14px; padding: clamp(20px, 3vw, 36px); background: rgba(16,19,24,.6); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted-foreground); margin-bottom: 22px; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .sw { width: 12px; height: 12px; border-radius: 2px; }
+  .sw0 { background: #aab2bc; } .sw1 { background: var(--primary); } .sw2 { background: var(--accent); } .sw3 { background: #6b7480; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .sup { border: 1px solid var(--border); border-radius: 10px; padding: 22px; background: #0f1318; }
+  .sup.win { border-color: rgba(255,130,77,.55); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .head strong { font-size: 22px; font-weight: 500; letter-spacing: -.02em; margin-right: auto; }
+  .flag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 3px; }
+  .flag.q { background: rgba(243,241,236,.08); color: #c3c9d1; }
+  .flag.l { background: rgba(255,130,77,.16); color: #ffb08f; }
+  .bar { width: 100%; height: 18px; display: block; border-radius: 3px; background: rgba(243,241,236,.05); }
+  dl { margin: 16px 0 0; font-size: 15px; }
+  dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(243,241,236,.06); }
+  dt { color: #aab2bc; } dd { margin: 0; text-align: right; white-space: nowrap; }
+  .tot { border-bottom: 0 !important; padding-top: 12px !important; font-weight: 500; }
+  .tot dt { color: var(--foreground); } .tot small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted-foreground); }
+  .unit { border-bottom: 0 !important; font-size: 13.5px; } .unit dt, .unit dd { color: var(--muted-foreground); }
+  .verdict { margin: 22px 0 0; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.45; letter-spacing: -.01em; }
+  .verdict b { font-weight: 500; color: var(--primary); }
+  .cap { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #ffb08f; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+</style>

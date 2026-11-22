@@ -18,13 +18,14 @@ import { platform, tradedesk as td } from '../../data/products';
       <div>
         <p class="mono-label">[ Product 01 ]</p>
         <h3>Akili TradeDesk</h3>
-        <p class="tagline">{td.tagline}</p>
-        <p class="lead">Procurement, inventory and supply-chain intelligence for importers, wholesalers and distributors: compare suppliers on estimated landed cost, see capital tied up in stock and connect shipment delays to purchasing decisions.</p>
+        <p class="tagline">{td.claim}</p>
+        <p class="lead">For importers, wholesalers and distributors: compare supplier quotations on estimated landed cost, including freight, duties and clearing, before you buy. Then follow each purchase through its shipment into your stock and working capital.</p>
         <div class="mt-6 flex flex-wrap items-center gap-5"><span class="status-tag">{td.statusLabel}</span><StageTracker current={td.stage} /></div>
-        <div class="mt-8 flex flex-wrap gap-4"><a class="bracket bracket-solid" href="/products/tradedesk">Explore TradeDesk →</a><a class="bracket" href="/contact?interest=tradedesk">Help shape it</a></div>
+        <div class="mt-8 flex flex-wrap gap-4"><a class="bracket bracket-solid" href="/products/tradedesk">Explore TradeDesk →</a><a class="bracket" href={td.cta.href}>{td.cta.label}</a></div>
       </div>
       <DeskDashboard compact />
     </div>
+    <p class="mono-label mt-5">{td.cta.note}</p>
   </div>
 </section>
 

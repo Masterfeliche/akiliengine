@@ -28,7 +28,7 @@ npm run preview  # serve the built site
 ## Status (2026-11-22)
 Built: homepage, `/capabilities/<slug>` (5, from `src/data/divisions.ts`), `/work/<id>` case studies (from Markdown), About, Contact (Netlify Forms), `/contact/thanks`, draft Privacy notice, 404. Insights is a holding page.
 
-**Before launch:** fill every `[bracketed]` placeholder and `TODO(founder)` comment (`grep -rn "TODO(founder)\|\[.*to be confirmed" src`), set `site` in `astro.config.mjs`, and add the Netlify build config for this folder.
+**Before launch:** the TradeDesk "Help shape" CTA must not go live until enquiry delivery works (P-28, P-23). fill every `[bracketed]` placeholder and `TODO(founder)` comment (`grep -rn "TODO(founder)\|\[.*to be confirmed" src`), set `site` in `astro.config.mjs`, and add the Netlify build config for this folder.
 
 ## Hosting & contact form
 Hosting is **Vercel** (C-13). The form markup still carries Netlify Forms attributes, which do nothing on Vercel: **enquiries cannot be delivered until the backend in P-23 is built** (Vercel route + Resend email). Until then the form correctly reports that it could not confirm sending.

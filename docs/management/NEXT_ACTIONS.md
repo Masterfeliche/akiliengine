@@ -14,7 +14,7 @@ Updated 2026-11-22 (v3, after approval of P-01 to P-18). Owner: **F** = founder,
 
 0i. ~~TradeDesk plan approval~~ **COMPLETED 2026-11-22.**
 0j. ~~Build TradeDesk pages~~ **COMPLETED 2026-11-22** (`/products`, `/products/tradedesk`, homepage feature). When the MVP has real screens, replace the illustrative visuals.
-0l. **F:** Decide P-28 (CTA framing), P-29 (MVP priorities), P-30 (rename Akili AI; or Claude's alternative "Akili Automation"), P-31 (wedge-led page). No site changes until approved.
+0l. ~~Decide P-28–P-31~~ **COMPLETED and implemented 2026-11-22.** Launch rule (P-28): don't publish the TradeDesk CTA until P-23 delivers enquiries.
 0k. **F:** Keep the OSIRIS MIT copyright/licence notice in the TradeDesk codebase (P-26).
 
 ## Founder review
