@@ -83,7 +83,7 @@ All built in-house as SVG/HTML in the existing B style, each carrying a visible 
 - All page copy beyond the handover text, and the visual approach
 - The validation link in §6 below
 
-**ANSWERED (founder, 2026-11-22):** MVP in development → stage **Build**; status label **In development**; OSIRIS = the open-source intelligence tool used as the engine; built by AkiliEngine; illustrative figures in **TZS and USD**. Still open: naming overlap (default: keep both, explain on `/products`), OSIRIS licence.
+**ANSWERED (founder, 2026-11-22):** MVP in development → stage **Build**; status label **In development**; OSIRIS = the open-source intelligence tool used as the engine; built by AkiliEngine; illustrative figures in **TZS and USD**. OSIRIS is MIT-licensed; the website presents the **Akili Intelligence Engine** as AkiliEngine's product and does not name OSIRIS (P-26 confirmed). Still open: naming overlap (default: keep both, explain on `/products`).
 
 **OPEN (original list):**
 1. **Current state:** what exists today (designs, prototype, code, data model)? Which stage: Concept or Build?
