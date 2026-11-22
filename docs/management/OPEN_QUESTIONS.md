@@ -37,6 +37,14 @@ Answer inline, then move each answer into the relevant doc as CONFIRMED. Updated
 |---|---|---|
 | 24 | "Akili AI" (services) vs "Akili Intelligence" (product platform): keep both and explain, or rename one? *(Not answered 2026-11-22; default: keep both and explain on /products.)* | Naming on /products and the capability pages |
 
+## AutoBill & SmartSlot as products (new, 2026-11-22)
+| # | Question | Blocks |
+|---|---|---|
+| 27 | Which AutoBill scope items are **implemented today** vs planned (workspaces, customers/vehicles, service history, inspection & diagnosis, jobs/job cards, quotations & approval, invoicing, full/partial payments, Snippe collection, receipts, balances, reporting)? | Whether the site says "supports" or "scope" for each |
+| 28 | Is AutoBill IP ownership confirmed in writing yet (see Q8)? | Whether the site may describe AutoBill as an AkiliEngine commercial product, or only as a product in development |
+| 29 | Should SmartSlot get its own product page now, or stay as a case study until a paying site owner exists (P-06v2)? | P-36 |
+| 30 | Work vs Products: accept P-35 (keep both views, cross-linked), or prefer removing AutoBill/SmartSlot from Work? | Homepage structure |
+
 ## Website and other
 | # | Question | Blocks |
 |---|---|---|

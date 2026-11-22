@@ -45,13 +45,15 @@ They are service lines, not separate companies. The differentiator is combining 
 - **The loop:** serve customers → spot recurring problems → validate → product hypothesis → invest selectively → pilot → improve → expand. Neither engine is to be neglected. Product investment must be gated by evidence and budget.
 - Metrics are defined per engine (services revenue, margin, utilisation, retention / MRR, ARR, CAC, LTV, churn). **No targets until baselines exist.**
 
-## Product ecosystem (CONFIRMED status, as stated by the founder)
+## Product portfolio: Engine 2 (CONFIRMED, updated 2026-11-22; details in [PRODUCT_PORTFOLIO.md](PRODUCT_PORTFOLIO.md))
 
 | Product | What it is | Status | Notes |
 |---|---|---|---|
-| AutoBill | Multi-tenant garage management and billing | Diploma in Computer Engineering final-year project (NTA Level 6); in development | Payment provider: **Snippe** (not Selcom). Academic context: Nicas Auto Center and The Wheel Africa, Dar es Salaam. No commercial claims without evidence |
-| SmartSlot | IoT parking management | Concept / prototype in development | ESP32, FastAPI, PostgreSQL, Next.js, Tailwind, SMS |
-| AI & Automation Lab | Internal experimentation | Exploration / internal R&D | Not a customer product |
+| **Akili Intelligence → Akili TradeDesk** | Business Decision Intelligence platform; TradeDesk is its first product (procurement, inventory & working capital, supply chain) for importers, wholesalers, distributors | In development (MVP) · Build | Wedge: estimated landed cost (P-29). Engine uses MIT-licensed OSIRIS, not named publicly |
+| **AutoBill** | **Standalone** garage management & billing SaaS for independent workshops (Tanzania). Not part of Akili Intelligence | Diploma in Computer Engineering final-year project (NTA Level 6); in development · Build | Multi-tenant with backend-enforced isolation; **Snippe** payments (not Selcom). Nicas Auto Center and The Wheel Africa are academic case-study workshops, not customers; names not used publicly without written permission. Commercialisation after diploma, written IP confirmation and validation |
+| **SmartSlot** | IoT parking management & connected infrastructure | Prototype / R&D · Build | ESP32, FastAPI, PostgreSQL, Next.js, Tailwind, SMS (planned) |
+
+**Not a product:** AI & Automation Lab (internal exploration / R&D).
 
 ## Growth stages (CONFIRMED framework)
 0 Foundation → 1 Market validation → 2 Repeatable engineering business → 3 Productisation → 4 East African expansion → 5 Platforms & ecosystem → 6 Global expansion.
