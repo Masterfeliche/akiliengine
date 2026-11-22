@@ -1,0 +1,40 @@
+---
+// Homepage excerpt of the founder's message (full text on /about#founder). Wording comes from src/data/founder.ts.
+// No portrait is shown here until a real photo exists, so the homepage never displays a placeholder box.
+import { founder } from '../../data/founder';
+---
+<section class="py-28" aria-labelledby="founder-note-title">
+  <div class="wrap">
+    <div class="note">
+      <i class="corner corner-tl"></i><i class="corner corner-br"></i>
+      <p class="mono-label" id="founder-note-title">[ From the founder ]</p>
+      <div class="body">
+        {founder.photo && <img class="photo" src={founder.photo} alt={founder.name} width="320" height="400" loading="lazy" />}
+        <div>
+          <blockquote>
+            <p class="lead">{founder.lead}</p>
+            <p class="closing">{founder.closing}</p>
+          </blockquote>
+          <div class="foot">
+            <p class="who">{founder.name}<span class="mono-label">{founder.role} · {founder.place}</span></p>
+            <a class="bracket" href="/about#founder">Read the full message →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .note { position: relative; border: 1px solid var(--border); border-radius: 14px; padding: clamp(28px, 5vw, 64px);
+    background: radial-gradient(ellipse at 85% 0%, rgba(255,130,77,.10), transparent 55%), rgba(16,19,24,.6); }
+  .body { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start; margin-top: 28px; }
+  .body:has(.photo) { grid-template-columns: auto 1fr; }
+  .photo { width: 220px; aspect-ratio: 4/5; object-fit: cover; border-radius: 10px; }
+  blockquote { margin: 0; }
+  .lead { margin: 0; max-width: 22ch; font-size: clamp(32px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; }
+  .closing { margin: 28px 0 0; font-size: clamp(19px, 2vw, 24px); color: var(--primary); letter-spacing: -.01em; }
+  .foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .who { display: grid; gap: 6px; margin: 0; font-size: 18px; }
+  @media (max-width: 720px) { .body, .body:has(.photo) { grid-template-columns: 1fr; gap: 24px; } .photo { width: 160px; } }
+</style>
