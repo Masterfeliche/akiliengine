@@ -140,3 +140,76 @@ export const tradedesk = {
     { title: 'Less uncertainty', body: 'Earlier visibility of replenishment needs, capital exposure and possible delays.' },
   ],
 };
+
+// ── Portfolio (C-15, P-32–P-36) ─────────────────────────────────────────────
+// AutoBill is a standalone product, NOT part of Akili Intelligence.
+// Q27 default: AutoBill features are presented as "Product scope", not as working features.
+
+export const portfolio = {
+  title: 'Products we build and own.',
+  intro:
+    'Alongside client engineering, AkiliEngine is developing its own products for problems we see again and again. Each is validated with real businesses before launch. None is commercially launched yet.',
+  framework: [
+    { stage: 'Research', body: 'Understand the problem with real businesses.', current: true },
+    { stage: 'Paid validation', body: 'Prove that businesses will pay for a first version.', current: false },
+    { stage: 'Commercial product', body: 'Launch, support and grow.', current: false },
+  ],
+  frameworkNote: 'Every AkiliEngine product is currently at the research stage.',
+};
+
+export const autobill = {
+  slug: 'autobill',
+  name: 'AutoBill',
+  kind: 'Garage management & billing',
+  audience: 'Independent automotive repair workshops',
+  market: 'Tanzania',
+  claim: 'Run the workshop. Get paid. Know what’s outstanding.',
+  positioning:
+    'AutoBill is a garage management and billing platform for independent automotive repair workshops: customers and vehicles, inspections and job cards, quotations, invoices and mobile-money payments in one place.',
+  statusLabel: 'Diploma project · In development',
+  stage: 'build' as Stage,
+  statusNote:
+    'AutoBill began as a Diploma in Computer Engineering final-year project (NTA Level 6) and is in development. A commercial version will follow completion of the project, confirmation of ownership and validation with garages.',
+  conditions: ['Complete the academic project within its scope', 'Confirm intellectual-property ownership in writing', 'Validate the product with independent garages'],
+  caseStudyNote: 'Developed with input from working garages in Dar es Salaam as academic case studies. They are not customers.',
+  isolation: 'Every garage works in its own isolated workspace, with its own staff and records. The system keeps each garage’s data separate.',
+  cta: { label: 'Help shape AutoBill', href: '/contact?interest=autobill', note: 'A 20–30-minute discovery conversation about how your workshop runs today. This is not access to the product.' },
+  problems: [
+    'Job cards on paper get lost, and parts used never make it onto the invoice.',
+    'Quotations are agreed by phone, so there is no record of what the customer approved.',
+    'Customers pay in parts, and nobody is sure what is still outstanding.',
+    'The owner can’t see what the workshop earned this week without adding it up by hand.',
+  ],
+  flow: ['Vehicle arrives', 'Inspection & diagnosis', 'Quotation & approval', 'Job card', 'Invoice', 'Payment: full or partial', 'Receipt & balance', 'Reports'],
+  scope: [
+    { area: 'Workspaces', items: ['Multi-garage onboarding', 'Independent workspace per garage', 'Garage employees and roles'] },
+    { area: 'Customers & vehicles', items: ['Customer records', 'Vehicle records', 'Vehicle service history'] },
+    { area: 'Workshop', items: ['Inspection and diagnosis', 'Service jobs', 'Job cards'] },
+    { area: 'Quotations', items: ['Quotations', 'Customer approval'] },
+    { area: 'Billing & payments', items: ['Invoicing', 'Full and partial payments', 'Mobile-money collection via Snippe', 'Receipts and outstanding balances'] },
+    { area: 'Reporting', items: ['Operational reports', 'Financial reports'] },
+  ],
+  scopeNote: 'Product scope for the first version. Features are being built and will be described as available only once they work.',
+  trust: [
+    'Each garage’s data is isolated, enforced by the backend',
+    'Staff access is limited by role within their own garage',
+    'Payment status is confirmed by the payment provider, never trusted from the browser',
+    'Built to AkiliEngine’s secure delivery baseline',
+  ],
+  caseStudyHref: '/work/autobill',
+};
+
+export const smartslot = {
+  slug: 'smartslot',
+  name: 'SmartSlot',
+  kind: 'IoT parking & connected infrastructure',
+  audience: 'Car parks, buildings and site operators',
+  claim: 'Parking availability from connected sensors.',
+  positioning:
+    'SmartSlot is an IoT parking management and connected-infrastructure development project: sensors report each bay’s status to a backend, and operators see live availability on a dashboard.',
+  statusLabel: 'Prototype · R&D',
+  stage: 'build' as Stage,
+  statusNote: 'A prototype and research project. Not a live commercial deployment.',
+  stack: ['ESP32 sensors', 'FastAPI', 'PostgreSQL', 'Operator dashboard', 'SMS (planned)'],
+  caseStudyHref: '/work/smartslot',
+};

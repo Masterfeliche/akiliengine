@@ -5,12 +5,14 @@ statusLabel: Prototype
 stage: build
 year: "2025–26"
 category: Connected mobility
-summary: Real-time parking availability from connected sensors, for operators and drivers.
+summary: ESP32 sensor network, FastAPI backend and PostgreSQL feeding an operator dashboard of live bay status.
 disciplines: [Edge, Systems, Studio]
 stack: [ESP32, FastAPI, PostgreSQL, Next.js]
 visual: smartslot
 tone: green
-linkLabel: Case study
+linkLabel: Engineering case study
+productHref: /products#smartslot
+productLabel: Product overview
 problem: Drivers circle looking for free spaces, and operators can't see occupancy in real time, so space is wasted and queues build up.
 context: Built as an engineering prototype exploring connected parking for car parks and buildings in Dar es Salaam. No live commercial site yet.
 architecture:

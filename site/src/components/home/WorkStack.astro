@@ -41,6 +41,7 @@ const total = String(projects.length).padStart(2, '0');
               <dl><dt>Disciplines</dt><dd>{p.data.disciplines.join(' · ')}</dd></dl>
               <dl><dt>Stack</dt><dd>{p.data.stack.join(' · ')}</dd></dl>
               <a class="wlink" href={`/work/${p.id}`}>{p.data.linkLabel} →</a>
+              {p.data.productHref && <a class="wlink alt" href={p.data.productHref}>{p.data.productLabel} →</a>}
             </div>
           </article>
         );
@@ -65,6 +66,7 @@ const total = String(projects.length).padStart(2, '0');
   .desc { color: var(--muted-foreground); line-height: 1.6; max-width: 22ch; margin: 0; }
   .wlink { margin-top: auto; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--primary); padding: 8px 0 4px; }
   .wlink:hover { color: var(--primary); }
+  .wlink.alt { margin-top: 0; border-bottom-color: var(--border); color: #c3c9d1; }
   .wstage { position: relative; margin-block: 18px; border-radius: 12px; overflow: hidden; display: grid; place-items: center;
     background-image: linear-gradient(rgba(243,241,236,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(243,241,236,.05) 1px, transparent 1px);
     background-size: 40px 40px; }

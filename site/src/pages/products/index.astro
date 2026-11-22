@@ -1,59 +1,125 @@
 ---
-// /products = Akili Intelligence, AkiliEngine's product platform (Engine 2). Lists only products that exist.
+// /products — Engine 2 portfolio (C-15, P-32). AutoBill sits beside Akili Intelligence, not under it.
+// No product numbering (no implied ranking). CTAs follow P-28 and must not go live before P-23.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import StageTracker from '../../components/home/StageTracker.astro';
-import DeskDashboard from '../../components/tradedesk/DeskDashboard.astro';
-import { platform, tradedesk as td } from '../../data/products';
+import ProductCard from '../../components/products/ProductCard.astro';
+import ProductIllustration from '../../components/products/ProductIllustration.astro';
+import { platform, portfolio, tradedesk as td, autobill as ab, smartslot as ss } from '../../data/products';
 ---
-<BaseLayout title="Products · Akili Intelligence | AkiliEngine" description={platform.summary}>
-  <PageHeader crumbs={[{ label: 'Home', href: '/' }, { label: 'Products' }]} label={`Proprietary products · ${platform.name}`} title="Business decision intelligence, built by AkiliEngine." intro={platform.summary} />
+<BaseLayout title="Products | AkiliEngine" description={portfolio.intro}>
+  <PageHeader crumbs={[{ label: 'Home', href: '/' }, { label: 'Products' }]} label="Products" title={portfolio.title} intro={portfolio.intro} />
 
-  <section class="wrap py-10">
-    <div class="tree" aria-label="Product hierarchy">
-      <div><span class="mono-label">Company</span><strong>AkiliEngine</strong><small>Engineering Intelligence. Securing the Future.</small></div>
-      <span class="arrow" aria-hidden="true">→</span>
-      <div><span class="mono-label">Proprietary products</span><strong>{platform.name}</strong><small>{platform.kind}</small></div>
-      <span class="arrow" aria-hidden="true">→</span>
-      <div class="hl"><span class="mono-label">Product 01</span><strong>Akili TradeDesk</strong><small>{td.statusLabel}</small></div>
+  <!-- Overview -->
+  <section class="wrap pb-10" aria-label="Product portfolio overview">
+    <div class="overview">
+      <ProductCard product="tradedesk" eyebrow={`${platform.name} →`} name="Akili TradeDesk" audience="Importers · wholesalers · distributors" claim={td.claim} statusLabel={td.statusLabel} stage={td.stage} href="#tradedesk" linkLabel="Overview" showVisual={false} />
+      <ProductCard product="autobill" eyebrow={ab.kind} name={ab.name} audience={ab.audience} claim={ab.claim} statusLabel={ab.statusLabel} stage={ab.stage} href="#autobill" linkLabel="Overview" showVisual={false} />
+      <ProductCard product="smartslot" eyebrow={ss.kind} name={ss.name} audience={ss.audience} claim={ss.claim} statusLabel={ss.statusLabel} stage={ss.stage} href="#smartslot" linkLabel="Overview" showVisual={false} />
     </div>
-    <p class="mono-label mt-5">{platform.distinction}</p>
   </section>
 
-  <section class="wrap py-16">
-    <a class="product" href="/products/tradedesk">
+  <!-- A · Akili Intelligence → TradeDesk -->
+  <section id="tradedesk" class="wrap py-16">
+    <div class="prod">
       <div>
-        <p class="mono-label">[ Product 01 ]</p>
+        <p class="mono-label">[ {platform.name} · {platform.kind} ]</p>
         <h2>Akili TradeDesk</h2>
-        <p class="tagline">{td.claim}</p>
+        <p class="claim">{td.claim}</p>
         <p class="lead">{td.proposition}</p>
-        <div class="mt-6 flex flex-wrap items-center gap-5"><span class="status-tag">{td.statusLabel}</span><StageTracker current={td.stage} /></div>
-        <span class="bracket mt-8">Explore TradeDesk →</span>
+        <p class="small mt-4">{platform.distinction}</p>
+        <div class="statusrow"><span class="status-tag">{td.statusLabel}</span><StageTracker current={td.stage} /></div>
+        <p class="small">{td.statusNote}</p>
+        <div class="mt-7 flex flex-wrap gap-4"><a class="bracket bracket-solid" href="/products/tradedesk">Explore TradeDesk →</a></div>
       </div>
-      <DeskDashboard compact />
-    </a>
+      <ProductIllustration product="tradedesk" />
+    </div>
   </section>
 
+  <!-- B · AutoBill (standalone) -->
+  <section id="autobill" class="wrap py-16">
+    <div class="prod flip">
+      <div>
+        <p class="mono-label">[ {ab.kind} · {ab.audience} ]</p>
+        <h2>{ab.name}</h2>
+        <p class="claim">{ab.claim}</p>
+        <p class="lead">{ab.positioning}</p>
+        <ul class="scope">{ab.scope.map((s) => <li><strong>{s.area}</strong><span>{s.items.join(' · ')}</span></li>)}</ul>
+        <p class="small mt-3">{ab.scopeNote}</p>
+        <p class="iso">{ab.isolation}</p>
+        <div class="statusrow"><span class="status-tag">{ab.statusLabel}</span><StageTracker current={ab.stage} /></div>
+        <p class="small">{ab.statusNote}</p>
+        <div class="mt-7 flex flex-wrap gap-4"><a class="bracket bracket-solid" href="/products/autobill">Explore AutoBill →</a><a class="bracket" href={ab.caseStudyHref}>Engineering case study</a></div>
+      </div>
+      <ProductIllustration product="autobill" />
+    </div>
+  </section>
+
+  <!-- C · SmartSlot (R&D) -->
+  <section id="smartslot" class="wrap py-16">
+    <div class="prod rd">
+      <div>
+        <p class="mono-label">[ {ss.kind} · R&amp;D ]</p>
+        <h2>{ss.name}</h2>
+        <p class="claim">{ss.claim}</p>
+        <p class="lead">{ss.positioning}</p>
+        <p class="mono-label mt-5">{ss.stack.join(' · ')}</p>
+        <div class="statusrow"><span class="status-tag">{ss.statusLabel}</span><StageTracker current={ss.stage} /></div>
+        <p class="small">{ss.statusNote}</p>
+        <div class="mt-7 flex flex-wrap gap-4"><a class="bracket" href={ss.caseStudyHref}>Engineering case study →</a></div>
+      </div>
+      <ProductIllustration product="smartslot" />
+    </div>
+  </section>
+
+  <!-- How we decide -->
   <section class="wrap py-20">
-    <div class="why">
-      <p class="mono-label">[ Why we build products ]</p>
-      <p class="statement">Our engineering work shows us the same problems again and again. Where a problem is common, costly and validated with real businesses, we build a product for it, owned and engineered by AkiliEngine.</p>
+    <p class="mono-label">[ How we decide what to build ]</p>
+    <h2 class="section-title mt-4 mb-10">Evidence before investment.</h2>
+    <ol class="fw">
+      {portfolio.framework.map((f, i) => <li class={f.current ? 'now' : ''}><span class="mono-label">{String(i + 1).padStart(2, '0')}</span><strong>{f.stage}</strong><p>{f.body}</p></li>)}
+    </ol>
+    <p class="mono-label mt-6">{portfolio.frameworkNote}</p>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap py-24">
+    <div class="final">
+      <i class="corner corner-tl"></i><i class="corner corner-br"></i>
+      <h2 class="section-title mx-auto max-w-[22ch]">Importer or garage owner? Help shape what we build.</h2>
+      <p class="mx-auto mt-6 max-w-[56ch] text-[17px] leading-relaxed text-muted-foreground">20–30-minute discovery conversations about how you work today. This is not access to a product.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4"><a class="bracket bracket-solid" href={td.cta.href}>{td.cta.label} ↗</a><a class="bracket bracket-solid" href={ab.cta.href}>{ab.cta.label} ↗</a></div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .tree { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 16px; align-items: stretch; }
-  .tree > div { border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: grid; gap: 6px; background: rgba(16,19,24,.6); }
-  .tree strong { font-size: 22px; font-weight: 500; letter-spacing: -.02em; } .tree small { color: var(--muted-foreground); font-size: 14px; }
-  .tree .hl { border-color: rgba(255,130,77,.5); }
-  .arrow { align-self: center; color: var(--primary); font-size: 22px; }
-  .product { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; padding: clamp(24px, 4vw, 52px); border: 1px solid var(--border); border-radius: 14px; background: radial-gradient(ellipse at 100% 0%, rgba(255,130,77,.1), transparent 55%), rgba(16,19,24,.6); transition: border-color .2s; }
-  .product:hover { border-color: rgba(255,130,77,.5); }
-  h2 { font-size: clamp(40px, 5vw, 72px); font-weight: 400; letter-spacing: -.04em; line-height: 1; margin: 14px 0 0; }
-  .tagline { margin: 12px 0 0; font-size: 22px; letter-spacing: -.02em; color: var(--primary); }
-  .lead { margin: 16px 0 0; max-width: 48ch; font-size: 17px; line-height: 1.65; color: #c3c9d1; }
-  .why { border-top: 2px solid var(--foreground); padding-top: 24px; }
-  .statement { margin: 18px 0 0; max-width: 36ch; font-size: clamp(24px, 3vw, 38px); line-height: 1.2; letter-spacing: -.025em; }
-  @media (max-width: 1023px) { .tree, .product { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); justify-self: center; } }
+  .overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .prod { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; padding: clamp(24px, 4vw, 52px); border: 1px solid var(--border); border-radius: 14px; background: rgba(16,19,24,.6); scroll-margin-top: 90px; }
+  .prod.flip > div:first-child { order: 2; }
+  .prod.rd { border-style: dashed; }
+  section[id] { scroll-margin-top: 80px; }
+  h2:not(.section-title) { margin: 14px 0 0; font-size: clamp(40px, 5vw, 72px); font-weight: 400; letter-spacing: -.04em; line-height: 1; }
+  .claim { margin: 14px 0 0; font-size: clamp(20px, 2vw, 26px); letter-spacing: -.02em; color: var(--primary); }
+  .lead { margin: 16px 0 0; max-width: 52ch; font-size: 17px; line-height: 1.65; color: #c3c9d1; }
+  .small { margin: 10px 0 0; max-width: 56ch; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
+  .statusrow { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 24px; }
+  .statusrow :global(.track) { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  .scope { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--border); }
+  .scope li { display: grid; grid-template-columns: 170px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .scope strong { font-weight: 500; } .scope span { color: #c3c9d1; }
+  .iso { margin: 18px 0 0; padding: 10px 14px; border-left: 2px solid var(--success); background: rgba(143,211,176,.06); font-size: 15px; line-height: 1.55; color: #d6e9de; }
+  .fw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); }
+  .fw li { position: relative; padding: 26px 24px 0 0; }
+  .fw li::before { content: ""; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #838b97; background: var(--background); }
+  .fw li.now::before { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 10px var(--primary); }
+  .fw strong { display: block; margin-top: 8px; font-size: 24px; font-weight: 400; letter-spacing: -.02em; }
+  .fw p { margin: 6px 0 0; color: var(--muted-foreground); line-height: 1.6; }
+  .final { position: relative; text-align: center; border: 1px solid rgba(255,130,77,.4); border-radius: 14px; padding: clamp(36px, 6vw, 72px) 24px; background: radial-gradient(ellipse at 50% 0%, rgba(255,130,77,.12), transparent 60%); }
+  @media (max-width: 1023px) {
+    .overview, .prod, .fw { grid-template-columns: 1fr; }
+    .prod { gap: 32px; } .prod.flip > div:first-child { order: 0; }
+    .scope li { grid-template-columns: 1fr; gap: 2px; }
+  }
 </style>

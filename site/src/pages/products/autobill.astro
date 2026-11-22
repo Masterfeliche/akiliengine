@@ -1,0 +1,141 @@
+---
+// AutoBill product page (P-36). Standalone product, not part of Akili Intelligence (C-15).
+// Status: diploma project in development. Features shown as "Product scope" until confirmed (Q27 default).
+// No third-party business names (C-15). CTA per P-28; must not go live before P-23.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StageTracker from '../../components/home/StageTracker.astro';
+import ProductIllustration from '../../components/products/ProductIllustration.astro';
+import { autobill as ab } from '../../data/products';
+---
+<BaseLayout title="AutoBill | Garage management & billing" description={ab.positioning}>
+  <section class="wrap hero">
+    <div>
+      <nav aria-label="Breadcrumb" class="mono-label flex flex-wrap gap-2">
+        <a class="-my-2 inline-block py-2 hover:text-primary" href="/">Home</a><span aria-hidden="true">/</span>
+        <a class="-my-2 inline-block py-2 hover:text-primary" href="/products">Products</a><span aria-hidden="true">/</span>
+        <span class="text-foreground" aria-current="page">AutoBill</span>
+      </nav>
+      <p class="mono-label mt-12">[ {ab.kind} · {ab.audience} ]</p>
+      <h1>{ab.name}</h1>
+      <p class="claim">{ab.claim}</p>
+      <p class="lead">{ab.positioning}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-5"><span class="status-tag">{ab.statusLabel}</span><StageTracker current={ab.stage} /></div>
+      <div class="mt-8 flex flex-wrap gap-4"><a class="bracket bracket-solid" href={ab.cta.href}>{ab.cta.label} ↗</a><a class="bracket" href="#scope">See the scope</a></div>
+      <p class="note">{ab.cta.note}</p>
+    </div>
+    <ProductIllustration product="autobill" />
+  </section>
+
+  <!-- Problem -->
+  <section class="wrap py-20">
+    <div class="duo">
+      <div>
+        <p class="mono-label">[ The problem ]</p>
+        <h2 class="section-title mt-4">The work gets done. The paperwork doesn't keep up.</h2>
+      </div>
+      <ol class="problems">{ab.problems.map((p, i) => <li><span class="mono-label text-primary">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <!-- Flow -->
+  <section class="wrap py-20">
+    <p class="mono-label">[ One job, start to finish ]</p>
+    <h2 class="section-title mt-4 mb-10">From the vehicle arriving to the money in.</h2>
+    <ol class="flow">{ab.flow.map((f, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{f}</li>)}</ol>
+  </section>
+
+  <!-- Scope -->
+  <section id="scope" class="wrap py-20">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-8">
+      <div><p class="mono-label">[ Product scope ]</p><h2 class="section-title mt-4">What AutoBill is being built to do.</h2></div>
+      <p class="max-w-[46ch] text-[15px] leading-relaxed text-muted-foreground">{ab.scopeNote}</p>
+    </div>
+    <div class="scope">
+      {ab.scope.map((s) => (
+        <article><i class="corner corner-tl"></i><h3>{s.area}</h3><ul>{s.items.map((it) => <li>{it}</li>)}</ul></article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="wrap py-20">
+    <div class="duo">
+      <div>
+        <p class="mono-label">[ Separate, secure, accurate ]</p>
+        <h2 class="section-title mt-4">Every garage in its own workspace.</h2>
+        <p class="body mt-6">{ab.isolation} Payments are collected by mobile money through Snippe and recorded against the invoice, including partial payments, so the outstanding balance is always clear.</p>
+      </div>
+      <div class="console">
+        <div class="mono-label flex justify-between border-b border-border px-4 py-3"><span>autobill.principles</span><span>design rules</span></div>
+        <ul>{ab.trust.map((t) => <li><span class="ok">✓</span>{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status -->
+  <section class="wrap py-20">
+    <div class="status">
+      <div>
+        <p class="mono-label">[ Status ]</p>
+        <h2 class="section-title mt-4">Where AutoBill stands.</h2>
+        <div class="mt-6 flex flex-wrap items-center gap-5"><span class="status-tag">{ab.statusLabel}</span><StageTracker current={ab.stage} /></div>
+        <p class="body mt-6">{ab.statusNote}</p>
+        <p class="small mt-4">{ab.caseStudyNote}</p>
+      </div>
+      <div>
+        <p class="mono-label">Before a commercial version</p>
+        <ol class="conds">{ab.conditions.map((c, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{c}</li>)}</ol>
+        <a class="bracket mt-8" href={ab.caseStudyHref}>Engineering case study →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap py-24">
+    <div class="final">
+      <i class="corner corner-tl"></i><i class="corner corner-br"></i>
+      <span class="status-tag">{ab.statusLabel}</span>
+      <h2 class="section-title mx-auto mt-6 max-w-[20ch]">Run a garage in Tanzania? Help shape AutoBill.</h2>
+      <p class="mx-auto mt-6 max-w-[56ch] text-[17px] leading-relaxed text-muted-foreground">{ab.cta.note} We want to understand how you track jobs, quotations and payments today.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4"><a class="bracket bracket-solid" href={ab.cta.href}>{ab.cta.label} ↗</a><a class="bracket" href="/products">All products</a></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; padding-block: 64px 40px; }
+  h1 { font-size: clamp(48px, 6vw, 92px); font-weight: 400; line-height: .98; letter-spacing: -.045em; margin: 16px 0 0; }
+  .claim { margin: 18px 0 0; max-width: 20ch; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.1; letter-spacing: -.03em; color: var(--primary); }
+  .lead { margin: 20px 0 0; max-width: 50ch; font-size: 17px; line-height: 1.65; color: #c3c9d1; }
+  .note { margin: 14px 0 0; max-width: 52ch; font-size: 14px; line-height: 1.55; color: var(--muted-foreground); }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .body { margin: 0; max-width: 60ch; font-size: 17px; line-height: 1.7; color: #c3c9d1; }
+  .small { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
+  .problems { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--foreground); }
+  .problems li { display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .problems p { margin: 0; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.4; letter-spacing: -.01em; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .flow li { position: relative; display: grid; gap: 8px; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: rgba(16,19,24,.6); font-size: 17px; }
+  .flow li span { font-family: var(--font-mono); font-size: 12px; color: var(--primary); letter-spacing: .1em; }
+  .scope { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .scope article { position: relative; padding: 26px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: rgba(16,19,24,.6); }
+  .scope h3 { margin: 0 0 12px; font-size: 21px; font-weight: 500; letter-spacing: -.01em; }
+  .scope ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; color: #c3c9d1; }
+  .scope li { display: flex; gap: 10px; } .scope li::before { content: "—"; color: var(--primary); }
+  .console { border: 1px solid var(--border); border-radius: var(--radius); background: #0e1116; overflow: hidden; }
+  .console ul { list-style: none; margin: 0; padding: 8px 0; }
+  .console li { display: flex; gap: 14px; padding: 13px 18px; font-size: 16px; border-bottom: 1px dashed rgba(243,241,236,.06); }
+  .ok { color: var(--success); }
+  .status { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; padding: clamp(24px, 4vw, 48px); border: 1px solid rgba(255,130,77,.4); border-radius: 14px; background: linear-gradient(180deg, rgba(255,130,77,.06), transparent 70%); }
+  .status :global(.track) { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  .conds { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+  .conds li { display: flex; gap: 14px; font-size: 17px; } .conds li span { font-family: var(--font-mono); font-size: 12px; color: var(--primary); padding-top: 4px; }
+  .final { position: relative; text-align: center; border: 1px solid rgba(255,130,77,.4); border-radius: 14px; padding: clamp(36px, 6vw, 72px) 24px; background: radial-gradient(ellipse at 50% 0%, rgba(255,130,77,.12), transparent 60%); }
+  @media (max-width: 1023px) {
+    .hero, .duo, .status { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .status > div, .hero > div { min-width: 0; }
+    .flow { grid-template-columns: 1fr 1fr; }
+    .scope { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .flow, .scope { grid-template-columns: 1fr; } }
+</style>

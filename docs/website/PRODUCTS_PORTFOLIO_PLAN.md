@@ -1,6 +1,6 @@
 # Products Portfolio on the Website: Proposal
 
-**Status: PROPOSED** (2026-11-22). **No code changes until the founder approves** (C-15).
+**Status: IMPLEMENTED 2026-11-22** (P-32–P-36 confirmed). Evidence: `docs/website/evidence/portfolio/`.
 Decisions: P-32 (Products page), P-33 (labels), P-34 (homepage), P-35 (Work vs Products), P-36 (AutoBill page + validation). Open: Q27–Q30.
 Source of product facts: [PRODUCT_PORTFOLIO.md](../company/PRODUCT_PORTFOLIO.md).
 
@@ -164,3 +164,36 @@ None strictly required. The existing AutoBill (sample invoice) and SmartSlot (pa
 7. Verify (build, links, CSP, labels, phone), docs, handover, commit.
 
 Estimated: one working session.
+
+---
+
+## 11. Implementation record (2026-11-22)
+
+**Defaults used for unanswered questions:**
+- Q27: AutoBill features shown as "Product scope".
+- Q28: AutoBill described as in development, with its conditions.
+- Q29: no SmartSlot product page.
+- Q30: both Work and Products views kept (P-35).
+
+**What was built:**
+- **Data:** `portfolio`, `autobill` and `smartslot` added to `site/src/data/products.ts`.
+- **Shared components:** `ProductCard.astro` and `ProductIllustration.astro`. Every illustration is labelled; cards use the compact landed-cost panel for TradeDesk.
+- **`/products`:** portfolio header, three overview cards, one section each for TradeDesk (under Akili Intelligence), AutoBill (standalone) and SmartSlot (R&D, dashed panel), the decision-framework strip, and two discovery CTAs.
+- **`/products/autobill`:** hero; the garage problem; an 8-step job flow; 6 scope groups labelled as being built; trust rules; status with the 3 commercialisation conditions; garage-owner CTA. No third-party names.
+- **Homepage:** `ProductPortfolio.astro` replaces the TradeDesk-only feature. Three equal cards with equal height and aligned status rows, plus "See all products".
+- **Work (P-35):** engineering-focused summaries, "Engineering case study" links, and cross-links to the product pages from the Work cards and case studies.
+- **Also:** contact option "AutoBill: discovery conversation" with `?interest=autobill` prefill; footer Products column; "Product 01" numbering removed everywhere.
+
+**Fixes found during verification:**
+- The TradeDesk card illustration was too tall, so cards use the compact landed-cost panel.
+- Stage trackers now wrap on narrow screens.
+- An AutoBill grid column couldn't shrink (now `minmax(0,1fr)`).
+- A long button label overflowed at 320px (now shortened).
+
+**Verified:**
+- Build passes (18 pages); 60 internal links and anchors resolve.
+- One `<h1>` and the CSP on every page; no inline styles; all illustrations labelled.
+- No mentions of the garage names, Selcom, OSIRIS, "Product 0x" numbering or "AutoBill supports".
+- 13 pages at 320 and 375px: no overflow, no CSP violations. The only small tap target is an inline link in running text (exempt).
+
+**Not tested:** real devices, Lighthouse, enquiry delivery (P-23).

@@ -1,0 +1,17 @@
+---
+// Labelled frame for product illustrations (handover rule: never imply an illustration is a live product).
+import MockFrame from '../tradedesk/MockFrame.astro';
+import DeskDashboard from '../tradedesk/DeskDashboard.astro';
+import CapabilityMock from '../tradedesk/CapabilityMock.astro';
+import AutoBillVisual from '../visuals/AutoBillVisual.astro';
+import SmartSlotVisual from '../visuals/SmartSlotVisual.astro';
+interface Props { product: 'tradedesk' | 'autobill' | 'smartslot'; size?: 'card' | 'wide' }
+const { product, size = 'wide' } = Astro.props;
+---
+{product === 'tradedesk' && (size === 'card' ? <CapabilityMock kind="procurement" /> : <DeskDashboard compact />)}
+{product === 'autobill' && <MockFrame title="AutoBill · Invoice" label="Illustrative · sample data · not a live product"><div class="svg"><AutoBillVisual /></div></MockFrame>}
+{product === 'smartslot' && <MockFrame title="SmartSlot · Live view (simulated)" label="Illustrative · simulated data · prototype"><div class="svg"><SmartSlotVisual /></div></MockFrame>}
+
+<style>
+  .svg :global(svg) { width: 100%; height: auto; display: block; }
+</style>

@@ -1,0 +1,37 @@
+---
+// One product card, shared by the homepage portfolio and the /products overview (P-34, P-32).
+import StageTracker from '../home/StageTracker.astro';
+import ProductIllustration from './ProductIllustration.astro';
+import type { Stage } from '../../data/site';
+interface Props {
+  product: 'tradedesk' | 'autobill' | 'smartslot';
+  eyebrow: string; name: string; audience: string; claim: string;
+  statusLabel: string; stage: Stage; href: string; linkLabel: string;
+  showVisual?: boolean;
+}
+const p = Astro.props;
+---
+<article class="card">
+  <i class="corner corner-tl"></i><i class="corner corner-br"></i>
+  <p class="mono-label">{p.eyebrow}</p>
+  <h3><a href={p.href}>{p.name}</a></h3>
+  <p class="aud">{p.audience}</p>
+  <p class="claim">{p.claim}</p>
+  {p.showVisual !== false && <div class="vis"><ProductIllustration product={p.product} size="card" /></div>}
+  <div class="status"><span class="status-tag">{p.statusLabel}</span><StageTracker current={p.stage} /></div>
+  <span class="more" aria-hidden="true">{p.linkLabel} →</span>
+</article>
+
+<style>
+  .card { position: relative; display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--border); border-radius: 14px; background: rgba(16,19,24,.6); transition: border-color .2s; }
+  .card:hover { border-color: rgba(255,130,77,.5); }
+  h3 { margin: 14px 0 0; font-size: clamp(28px, 2.6vw, 36px); font-weight: 400; letter-spacing: -.03em; line-height: 1.05; }
+  h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; } /* whole card clickable */
+  .aud { margin: 8px 0 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); }
+  .claim { margin: 16px 0 0; font-size: 19px; line-height: 1.35; letter-spacing: -.01em; color: var(--primary); }
+  .vis { margin-top: 22px; }
+  .status { display: grid; gap: 14px; margin-top: auto; padding-top: 22px; justify-items: start; }
+  .more { position: relative; padding-top: 18px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .card:hover .more { color: var(--primary); }
+  .status :global(.track) { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+</style>

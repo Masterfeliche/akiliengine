@@ -5,12 +5,14 @@ statusLabel: Diploma project
 stage: build
 year: "2025–26"
 category: Business systems
-summary: "Garage management and billing: job cards, invoices and mobile-money payments. NTA Level 6 diploma project."
+summary: "Multi-tenant garage platform with backend-enforced isolation and server-verified Snippe payments. NTA Level 6 diploma project."
 disciplines: [Systems, Studio, Secure]
 stack: [Multi-tenant, Snippe payments]
 visual: autobill
 tone: orange
-linkLabel: Case study
+linkLabel: Engineering case study
+productHref: /products/autobill
+productLabel: Product page
 problem: Garages track jobs, parts and payments across paper job cards, notebooks and phone messages, so work goes unbilled and payments are hard to follow up.
 context: Developed as a Diploma in Computer Engineering final-year project (NTA Level 6), shaped around the workflows of working garages in Dar es Salaam.
 architecture:

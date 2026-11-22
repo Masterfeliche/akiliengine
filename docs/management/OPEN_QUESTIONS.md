@@ -40,10 +40,9 @@ Answer inline, then move each answer into the relevant doc as CONFIRMED. Updated
 ## AutoBill & SmartSlot as products (new, 2026-11-22)
 | # | Question | Blocks |
 |---|---|---|
-| 27 | Which AutoBill scope items are **implemented today** vs planned (workspaces, customers/vehicles, service history, inspection & diagnosis, jobs/job cards, quotations & approval, invoicing, full/partial payments, Snippe collection, receipts, balances, reporting)? | Whether the site says "supports" or "scope" for each |
+| 27 | *(Default until answered: site says "Product scope")* Which AutoBill scope items are **implemented today** vs planned (workspaces, customers/vehicles, service history, inspection & diagnosis, jobs/job cards, quotations & approval, invoicing, full/partial payments, Snippe collection, receipts, balances, reporting)? | Whether the site says "supports" or "scope" for each |
 | 28 | Is AutoBill IP ownership confirmed in writing yet (see Q8)? | Whether the site may describe AutoBill as an AkiliEngine commercial product, or only as a product in development |
-| 29 | Should SmartSlot get its own product page now, or stay as a case study until a paying site owner exists (P-06v2)? | P-36 |
-| 30 | Work vs Products: accept P-35 (keep both views, cross-linked), or prefer removing AutoBill/SmartSlot from Work? | Homepage structure |
+| 29 | *(Default until answered: no product page)* Should SmartSlot get its own product page now, or stay as a case study until a paying site owner exists (P-06v2)? | P-36 |
 
 ## Website and other
 | # | Question | Blocks |
@@ -57,6 +56,7 @@ Answer inline, then move each answer into the relevant doc as CONFIRMED. Updated
 | TradeDesk current state (Q21) | MVP in development by the founder (2026-11-22) → stage **Build** |
 | TradeDesk status label (Q22) | **In development** |
 | OSIRIS (Q23) | The open-source intelligence tool used as AkiliEngine's intelligence engine (founder, 2026-11-22) |
+| Work vs Products (Q30) | Both views kept, cross-linked (P-35 approved 2026-11-22) |
 | OSIRIS licence (Q23b) | **MIT** (founder, 2026-11-22). Website presents the engine as AkiliEngine's product; OSIRIS not named (P-26) |
 | TradeDesk ownership (Q25) | Built by AkiliEngine (founder answered "by AkiliEngine"; recorded against Q25 because Q24 asked about naming) |
 | Currency for illustrative figures (Q26) | Both TZS and USD |

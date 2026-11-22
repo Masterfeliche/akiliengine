@@ -1,0 +1,27 @@
+---
+// Homepage Engine 2 section (P-34): three equal product cards, after Work and before the Assessment.
+import ProductCard from '../products/ProductCard.astro';
+import { platform, portfolio, tradedesk as td, autobill as ab, smartslot as ss } from '../../data/products';
+---
+<section id="products" class="py-28">
+  <div class="wrap">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-10">
+      <div>
+        <p class="mono-label">[ Products ]</p>
+        <h2 class="section-title mt-4">We also build our own products.</h2>
+      </div>
+      <p class="max-w-[44ch] text-[17px] leading-relaxed text-muted-foreground">{portfolio.intro}</p>
+    </div>
+    <div class="grid3">
+      <ProductCard product="tradedesk" eyebrow={platform.name} name="Akili TradeDesk" audience="Importers · wholesalers · distributors" claim={td.claim} statusLabel={td.statusLabel} stage={td.stage} href="/products/tradedesk" linkLabel="Explore" />
+      <ProductCard product="autobill" eyebrow={ab.kind} name={ab.name} audience={ab.audience} claim={ab.claim} statusLabel={ab.statusLabel} stage={ab.stage} href="/products/autobill" linkLabel="Explore" />
+      <ProductCard product="smartslot" eyebrow={ss.kind} name={ss.name} audience={ss.audience} claim={ss.claim} statusLabel={ss.statusLabel} stage={ss.stage} href="/products#smartslot" linkLabel="Overview" />
+    </div>
+    <div class="mt-10 text-center"><a class="bracket" href="/products">See all products →</a></div>
+  </div>
+</section>
+
+<style>
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  @media (max-width: 1023px) { .grid3 { grid-template-columns: 1fr; } }
+</style>

@@ -19,5 +19,5 @@ const label = { concept: 'Concept', build: 'Build', pilot: 'Pilot', live: 'Live'
   li.done::before { background: #aab2bc; }
   li.now { color: var(--primary); }
   li.now::before { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 10px var(--primary); }
-  @media (max-width: 1023px) { .track { grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px; } }
+  @media (max-width: 1023px) { .track { display: flex; flex-wrap: wrap; gap: 8px 14px; } }
 </style>

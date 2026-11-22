@@ -4,7 +4,7 @@ import Logo from './Logo.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="border-t border-border pt-14 pb-10">
-  <div class="wrap grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+  <div class="wrap grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
     <div class="max-w-xs">
       <Logo />
       <p class="mt-4 text-[15px] leading-relaxed text-muted-foreground">{site.motto}</p>
@@ -14,9 +14,16 @@ const year = new Date().getFullYear();
       <p class="mono-label">Capabilities</p>
       {divisions.map((d) => <a href={`/capabilities/${d.key.toLowerCase()}`}>{d.name}</a>)}
     </nav>
+    <nav aria-label="Products" class="col">
+      <p class="mono-label">Products</p>
+      <a href="/products/tradedesk">Akili TradeDesk</a>
+      <a href="/products/autobill">AutoBill</a>
+      <a href="/products#smartslot">SmartSlot</a>
+      <a href="/products">All products</a>
+    </nav>
     <nav aria-label="Company" class="col">
       <p class="mono-label">Company</p>
-      {nav.filter((n) => n.label !== 'Capabilities').map((n) => <a href={n.href}>{n.label}</a>)}
+      {nav.filter((n) => n.label !== 'Capabilities' && n.label !== 'Products').map((n) => <a href={n.href}>{n.label}</a>)}
     </nav>
     <nav aria-label="Get in touch" class="col">
       <p class="mono-label">Start</p>
