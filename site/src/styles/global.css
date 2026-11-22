@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ───────────────────────────────────────────────
+   AkiliEngine design tokens (direction B · Mission Control)
+   Named the shadcn way so shadcn/ui components pick them up.
+   Brand palette: C-07 in docs/management/DECISION_LOG.md
+   ─────────────────────────────────────────────── */
+:root {
+  --background: #0b0d10;          /* graphite */
+  --foreground: #f3f1ec;          /* warm off-white */
+  --card: rgba(20, 24, 31, 0.72);
+  --card-foreground: #f3f1ec;
+  --popover: #101318;
+  --popover-foreground: #f3f1ec;
+  --primary: #ff824d;             /* signal orange */
+  --primary-foreground: #120d0a;
+  --secondary: #14181f;
+  --secondary-foreground: #f3f1ec;
+  --muted: #14181f;
+  --muted-foreground: #9aa3ae;    /* 7.6:1 on background */
+  --accent: #438dff;              /* electric blue */
+  --accent-foreground: #06101f;
+  --destructive: #e5484d;
+  --border: rgba(243, 241, 236, 0.11);
+  --input: rgba(243, 241, 236, 0.15);
+  --ring: #ff824d;
+  --success: #8fd3b0;
+  --radius: 0.375rem;
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+/* ── Reusable pieces of the B visual language ── */
+@layer components {
+  .wrap { width: min(1360px, calc(100% - 48px)); margin-inline: auto; }
+  .mono-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); }
+  .skip-link { position: fixed; z-index: 100; top: 12px; left: 12px; padding: 12px 16px; background: var(--primary); color: var(--primary-foreground); font-weight: 600; transform: translateY(-160%); }
+  .skip-link:focus { transform: none; }
+
+  .grid-backdrop { position: relative; }
+  .grid-backdrop::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(rgba(243,241,236,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(243,241,236,.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 20%, #000 30%, transparent 80%);
+  }
+
+  /* Bracket-framed call to action */
+  .bracket { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; white-space: nowrap;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; transition: color .2s; }
+  .bracket::before, .bracket::after { content: ""; position: absolute; top: 0; bottom: 0; width: 10px; border: 1.5px solid var(--primary); }
+  .bracket::before { left: 0; border-right: 0; }
+  .bracket::after { right: 0; border-left: 0; }
+  .bracket:hover { color: var(--primary); }
+  .bracket-solid { background: var(--primary); color: var(--primary-foreground); }
+  .bracket-solid::before, .bracket-solid::after { display: none; }
+  .bracket-solid:hover { color: var(--primary-foreground); background: #ff9a70; }
+
+  /* Corner ticks for engineered panels */
+  .corner { position: absolute; width: 12px; height: 12px; border-color: var(--primary); border-style: solid; opacity: .8; pointer-events: none; }
+  .corner-tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+  .corner-tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
+  .corner-bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
+  .corner-br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+  .status-tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    padding: 5px 8px; border: 1px solid rgba(255,130,77,.5); color: #ffb08f; border-radius: 3px; }
+
+  .section-title { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.02; font-weight: 400; letter-spacing: -.035em; max-width: 18ch; }
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }

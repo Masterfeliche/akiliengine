@@ -1,0 +1,16 @@
+---
+// Temporary page body used until round 2 designs the page. Honest about its status.
+import { site } from '../data/site';
+interface Props { label: string; title: string; body: string }
+const { label, title, body } = Astro.props;
+---
+<section class="wrap py-32">
+  <p class="mono-label">[ {label} ]</p>
+  <h1 class="mt-5 max-w-[18ch] text-[clamp(40px,5vw,72px)] leading-none font-normal tracking-[-.04em]">{title}</h1>
+  <p class="mt-8 max-w-[56ch] text-lg leading-relaxed text-muted-foreground">{body}</p>
+  <div class="mt-10 flex flex-wrap gap-4">
+    <a class="bracket" href="/">← Home</a>
+    <a class="bracket" href="/#work">View work</a>
+  </div>
+  <p class="mono-label mt-16">{site.location} · Serving {site.market}</p>
+</section>

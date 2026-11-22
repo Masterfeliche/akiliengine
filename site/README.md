@@ -1,0 +1,29 @@
+# AkiliEngine website (Astro + shadcn design system)
+
+Direction **B · Mission Control** (DECISION_LOG P-19), built per **P-20**: static Astro output, design tokens in shadcn format, React islands only where needed.
+
+## Run it
+```bash
+npm install
+npm run dev      # http://localhost:4321 with live reload
+npm run build    # static site in dist/
+npm run preview  # serve the built site
+```
+
+## Where things live
+| What | File |
+|---|---|
+| Design tokens (colours, radius, fonts), shared classes (`.bracket`, `.corner`, `.mono-label`) | `src/styles/global.css` |
+| Company facts, nav, divisions, baseline, process | `src/data/site.ts` |
+| Projects (Work showcase + `/work/<id>` pages) | `src/content/projects/*.md` — add a file to add a project |
+| Page shell (head, header, footer) | `src/layouts/BaseLayout.astro` |
+| Homepage sections | `src/components/home/*` |
+| Mobile menu (native `<dialog>`) | `src/components/MobileNav.astro` |
+
+## Rules
+- Only set a project `stage` the founder has confirmed (no overstated status).
+- Keep the Content-Security-Policy strict (`security.csp` in `astro.config.mjs`). Before adding a shadcn/Radix **overlay** component (Dialog, Sheet, Select, Popover), read P-21: their runtime `<style>` injection is blocked by the policy.
+- Fonts are self-hosted via `@fontsource`; don't add remote font links.
+
+## Status
+Homepage ported and verified. About, Insights and Contact are holding pages until round 2.

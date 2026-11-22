@@ -1,0 +1,32 @@
+---
+import { process, site } from '../../data/site';
+---
+<section id="approach" class="py-28">
+  <div class="wrap">
+    <p class="mono-label">[ Process ]</p>
+    <h2 class="section-title mt-4 mb-12">From complexity to a working system.</h2>
+    <ol class="flow">
+      {process.map((s) => (
+        <li><span class="n">{s.no}</span><h3>{s.title}</h3><p>{s.body}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="py-36 text-center">
+  <div class="wrap">
+    <p class="mono-label">[ Start here ]</p>
+    <h2 class="section-title mx-auto mt-5 mb-9 max-w-[16ch]">What should your business run on?</h2>
+    <a class="bracket bracket-solid" href="/contact">{site.primaryCta.label} ↗</a>
+  </div>
+</section>
+
+<style>
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+  .flow::before { content: ""; position: absolute; left: 4%; right: 4%; top: 23px; height: 1px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+  li { padding-right: 20px; position: relative; }
+  .n { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--background); border: 1px solid var(--primary); font-family: var(--font-mono); font-size: 13px; position: relative; z-index: 1; }
+  h3 { font-size: 19px; font-weight: 500; margin: 20px 0 8px; }
+  p { color: var(--muted-foreground); font-size: 15px; line-height: 1.6; margin: 0; }
+  @media (max-width: 1023px) { .flow { grid-template-columns: 1fr; gap: 26px; } .flow::before { display: none; } }
+</style>

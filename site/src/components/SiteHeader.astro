@@ -1,0 +1,19 @@
+---
+import { nav, site } from '../data/site';
+import Logo from './Logo.astro';
+import MobileNav from './MobileNav.astro';
+---
+<header class="sticky top-0 z-40 border-b border-border bg-background/75 backdrop-blur-md">
+  <div class="wrap flex h-[68px] items-center gap-8">
+    <a href="/" aria-label="AkiliEngine home"><Logo /></a>
+    <nav aria-label="Main" class="mx-auto hidden gap-8 lg:flex">
+      {nav.map((item) => (
+        <a href={item.href} class="mono-label text-[#c9ced5] transition-colors hover:text-primary">{item.label}</a>
+      ))}
+    </nav>
+    <a href={site.primaryCta.href} class="bracket ml-auto hidden sm:inline-flex lg:ml-0">Book assessment →</a>
+    <div class="ml-auto sm:ml-0 lg:hidden">
+      <MobileNav />
+    </div>
+  </div>
+</header>

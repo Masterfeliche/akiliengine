@@ -24,6 +24,20 @@
         "design/mockups"
       ],
       "port": 8002
+    },
+    {
+      "name": "akiliengine-astro",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "site",
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "4321"
+      ],
+      "port": 4321
     }
   ]
 }

@@ -1,0 +1,41 @@
+---
+import { divisions, site } from '../../data/site';
+---
+<div class="border-y border-border py-[18px]">
+  <div class="wrap mono-label flex flex-wrap justify-between gap-5">
+    {site.geoLine.map((t) => <span>{t}</span>)}
+    <span>{site.motto}</span>
+  </div>
+</div>
+
+<section id="capabilities" class="py-28">
+  <div class="wrap">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-10">
+      <div>
+        <p class="mono-label">[ Capabilities / 05 ]</p>
+        <h2 class="section-title mt-4">Five disciplines. One engineered system.</h2>
+      </div>
+      <p class="max-w-[40ch] text-[17px] leading-relaxed text-muted-foreground">
+        Most problems cross boundaries. One team covers the interface, the software, the intelligence, the security and the hardware.
+      </p>
+    </div>
+    <div class="grid overflow-hidden rounded-md border border-border sm:grid-cols-2 lg:grid-cols-5">
+      {divisions.map((d) => (
+        <article class="module">
+          <i class="corner corner-tl"></i><i class="corner corner-br"></i>
+          <div class="mono-label flex justify-between"><span>{d.no}</span><span>{d.key}</span></div>
+          <h3>{d.name}</h3>
+          <p>{d.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .module { position: relative; display: flex; flex-direction: column; min-height: 340px; padding: 26px 22px 28px; background: rgba(16,19,24,.6); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: background .2s; }
+  .module:hover { background: rgba(255,130,77,.05); }
+  h3 { font-size: 24px; font-weight: 500; letter-spacing: -.02em; margin: auto 0 10px; }
+  p { color: var(--muted-foreground); font-size: 15px; line-height: 1.6; margin: 0; }
+  @media (max-width: 1023px) { .module { min-height: 220px; } }
+</style>

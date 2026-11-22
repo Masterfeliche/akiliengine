@@ -3,3 +3,8 @@
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Astro site build output and dependencies
+site/node_modules/
+site/dist/
+site/.astro/

@@ -1,0 +1,17 @@
+---
+import { site } from '../data/site';
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-border py-12">
+  <div class="wrap flex flex-wrap items-start justify-between gap-8">
+    <div class="max-w-xs">
+      <Logo />
+      <p class="mt-4 text-[15px] leading-relaxed text-muted-foreground">{site.motto}</p>
+    </div>
+    <p class="mono-label leading-loose">
+      Based in {site.location}<br />Serving businesses across {site.market}
+    </p>
+    <p class="mono-label">© {year} {site.name}</p>
+  </div>
+</footer>

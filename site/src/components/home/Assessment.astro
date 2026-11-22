@@ -1,0 +1,55 @@
+---
+import { baseline, site } from '../../data/site';
+---
+<section id="assessment" class="py-28">
+  <div class="wrap">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-10">
+      <div>
+        <p class="mono-label">[ Security baseline ]</p>
+        <h2 class="section-title mt-4">Every build ships with a security baseline.</h2>
+      </div>
+      <p class="max-w-[40ch] text-[17px] leading-relaxed text-muted-foreground">
+        An engineering standard, not a penetration test or certification. Formal testing is separate, authorized and scoped.
+      </p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="console">
+        <div class="mono-label flex justify-between border-b border-border px-4 py-3"><span>baseline.checklist</span><span>v1</span></div>
+        <ul>
+          {baseline.map((b) => (
+            <li><span class="mono-label">{b.phase}</span><span>{b.item}</span><span class="req">REQ</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="offer">
+        <span class="status-tag">Start here</span>
+        <h3>Business Systems &amp; Security Assessment</h3>
+        <p>A fixed-scope review of how orders, stock, invoices and payments flow through your business today.</p>
+        <ol>
+          <li>Map your process and tools</li>
+          <li>Find where time, money and data leak</li>
+          <li>Review basic security and data handling</li>
+          <li>Deliver a prioritised roadmap and a fixed quote</li>
+        </ol>
+        <a class="bracket bracket-solid" href="/contact">{site.primaryCta.label} ↗</a>
+        <p class="note">Non-intrusive. No scanning or testing of your systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .console { border: 1px solid var(--border); border-radius: var(--radius); background: #0e1116; overflow: hidden; }
+  ul { list-style: none; margin: 0; padding: 10px 0; }
+  ul li { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; padding: 13px 18px; font-size: 15px; border-bottom: 1px dashed rgba(243,241,236,.06); }
+  ul li .mono-label { font-size: 11px; }
+  .req { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--success); }
+  .offer { border: 1px solid rgba(255,130,77,.45); border-radius: var(--radius); padding: 34px; background: linear-gradient(180deg, rgba(255,130,77,.07), transparent 60%); }
+  h3 { font-size: 32px; font-weight: 400; letter-spacing: -.025em; margin: 14px 0; }
+  .offer > p { color: #c3c9d1; line-height: 1.65; font-size: 16px; margin: 0; }
+  ol { margin: 18px 0 26px; padding-left: 20px; line-height: 2; font-size: 16px; list-style: decimal; }
+  .note { font-size: 14px !important; color: var(--muted-foreground) !important; margin-top: 16px !important; }
+  @media (max-width: 640px) { ul li { grid-template-columns: 1fr auto; } ul li .mono-label { grid-column: 1 / -1; } }
+</style>

@@ -1,0 +1,23 @@
+---
+import { stages, type Stage } from '../../data/site';
+interface Props { current: Stage }
+const { current } = Astro.props;
+const idx = stages.indexOf(current);
+const label = { concept: 'Concept', build: 'Build', pilot: 'Pilot', live: 'Live' } as const;
+---
+<ol class="track" aria-label={`Project stage: ${label[current]}`}>
+  {stages.map((s, i) => (
+    <li class={i < idx ? 'done' : i === idx ? 'now' : ''} aria-current={i === idx ? 'step' : undefined}>{label[s]}</li>
+  ))}
+</ol>
+
+<style>
+  .track { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  li { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #838b97; }
+  li::before { content: ""; width: 9px; height: 9px; border: 1px solid currentColor; border-radius: 50%; }
+  li.done { color: #aab2bc; }
+  li.done::before { background: #aab2bc; }
+  li.now { color: var(--primary); }
+  li.now::before { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 10px var(--primary); }
+  @media (max-width: 1023px) { .track { grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px; } }
+</style>

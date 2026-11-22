@@ -1,0 +1,54 @@
+---
+// Mobile navigation as a native <dialog> (no React), styled with the shadcn design tokens.
+// Why not shadcn's Sheet: Radix injects a runtime <style> for scroll-locking whose content varies per device,
+// which a strict hash-based Content-Security-Policy blocks (see DECISION_LOG P-21).
+// The browser's modal dialog gives focus trapping, Escape-to-close and correct screen-reader semantics.
+import { nav, site } from '../data/site';
+---
+<button type="button" class="menu-btn" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="mobile-nav" data-menu-open>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+</button>
+
+<dialog id="mobile-nav" class="sheet" aria-label="Navigation">
+  <div class="sheet-inner">
+    <div class="flex items-center justify-between">
+      <span class="mono-label">Navigation</span>
+      <button type="button" class="close" aria-label="Close navigation" data-menu-close>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile" class="mt-4 flex flex-col">
+      {nav.map((item) => <a href={item.href} class="border-b border-border py-4 text-2xl tracking-tight hover:text-primary">{item.label}</a>)}
+    </nav>
+    <a href={site.primaryCta.href} class="bracket bracket-solid mt-6 justify-center">{site.primaryCta.label} ↗</a>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('mobile-nav') as HTMLDialogElement | null;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  if (dialog && openBtn) {
+    openBtn.addEventListener('click', () => dialog.showModal());
+    dialog.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog.close());
+    // Close when a link is chosen or the backdrop is tapped.
+    dialog.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => dialog.close()));
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => openBtn.focus());
+  }
+</script>
+
+<style>
+  .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--foreground); }
+  .menu-btn:hover { border-color: var(--primary); }
+  .sheet { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(86vw, 380px); padding: 0; border: 0; border-left: 1px solid var(--border);
+    background: var(--popover); color: var(--popover-foreground); transform: translateX(100%); transition: transform .3s ease, overlay .3s allow-discrete, display .3s allow-discrete; }
+  .sheet[open] { transform: none; }
+  @starting-style { .sheet[open] { transform: translateX(100%); } }
+  .sheet::backdrop { background: rgb(0 0 0 / 0); transition: background .3s, overlay .3s allow-discrete, display .3s allow-discrete; }
+  .sheet[open]::backdrop { background: rgb(0 0 0 / .6); }
+  @starting-style { .sheet[open]::backdrop { background: rgb(0 0 0 / 0); } }
+  .sheet-inner { padding: 24px; }
+  .close { display: grid; place-items: center; width: 40px; height: 40px; color: var(--muted-foreground); }
+  .close:hover { color: var(--foreground); }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+</style>

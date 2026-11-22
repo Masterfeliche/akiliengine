@@ -1,0 +1,65 @@
+---
+import { divisions, site } from '../../data/site';
+// Floating module labels around the system diagram (positions are visual only).
+const positions = ['g1', 'g2', 'g4', 'g3', 'g5'];
+---
+<section class="wrap hero">
+  <div>
+    <p class="mono-label flex items-center gap-2"><span class="dot"></span>{site.location.split(',')[0]} · {site.market}</p>
+    <h1>
+      {site.positioning[0]}<br />{site.positioning[1]}<br /><span class="text-primary">{site.positioning[2]}</span>
+    </h1>
+    <p class="lead">
+      We engineer the systems growing businesses run on: orders, stock, invoicing, payments and reporting. Security is built in from the first line.
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <a class="bracket bracket-solid" href={site.primaryCta.href}>{site.primaryCta.label} ↗</a>
+      <a class="bracket" href="#work">View work</a>
+    </div>
+  </div>
+
+  <div class="hud" aria-hidden="true">
+    <svg viewBox="0 0 600 600">
+      <defs>
+        <radialGradient id="hud-core"><stop offset="0" stop-color="#ffb18f" /><stop offset=".35" stop-color="#ff824d" /><stop offset="1" stop-color="#0b0d10" stop-opacity="0" /></radialGradient>
+      </defs>
+      <circle cx="300" cy="300" r="150" fill="url(#hud-core)" opacity=".55" />
+      <g fill="none" stroke="rgba(243,241,236,.18)">
+        <circle cx="300" cy="300" r="250" /><circle cx="300" cy="300" r="190" stroke-dasharray="2 6" />
+        <path d="M300 20V90M300 510V580M20 300H90M510 300H580" />
+      </g>
+      <g class="ring" fill="none" stroke="#ff824d" stroke-width="1.4">
+        <path d="M300 80 A220 220 0 0 1 520 300" /><path d="M300 520 A220 220 0 0 1 80 300" stroke="#438dff" />
+      </g>
+      <g class="ring reverse" fill="none" stroke="rgba(243,241,236,.4)">
+        <circle cx="300" cy="80" r="5" /><circle cx="520" cy="300" r="5" /><circle cx="80" cy="300" r="5" /><circle cx="300" cy="520" r="5" />
+      </g>
+      <g stroke="#f3f1ec" stroke-width="1.2" fill="none"><path d="M280 300h40M300 280v40" /><circle cx="300" cy="300" r="34" /></g>
+    </svg>
+    {divisions.map((d, i) => (
+      <div class={`glass ${positions[i]}`}>
+        <span class="mono-label">{d.no} / {d.key}</span>
+        <strong>{d.short}</strong>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: calc(100vh - 68px); display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 20px; padding-block: 40px; }
+  h1 { font-size: clamp(42px, 5vw, 76px); font-weight: 400; line-height: 1; letter-spacing: -.04em; margin: 22px 0 26px; }
+  .lead { font-size: 19px; line-height: 1.6; color: #c3c9d1; max-width: 36ch; margin: 0 0 34px; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+  .hud { position: relative; aspect-ratio: 1/1; max-height: 76vh; justify-self: center; width: 100%; }
+  .hud svg { width: 100%; height: 100%; }
+  .ring { transform-origin: 300px 300px; animation: spin-slow 50s linear infinite; }
+  .ring.reverse { animation-direction: reverse; animation-duration: 80s; }
+  .glass { position: absolute; background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; min-width: 190px; }
+  .glass strong { display: block; font-weight: 500; font-size: 16px; margin-top: 6px; }
+  .g1 { top: 6%; left: 0; } .g2 { top: 12%; right: 0; } .g3 { bottom: 30%; right: -2%; } .g4 { bottom: 6%; left: 4%; } .g5 { bottom: 2%; right: 22%; }
+  @media (max-width: 1023px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 56px; }
+    .glass { min-width: 140px; padding: 10px 12px; }
+    .glass strong { font-size: 14px; }
+  }
+</style>

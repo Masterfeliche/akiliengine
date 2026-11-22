@@ -1,0 +1,33 @@
+---
+// One page per project, generated from src/content/projects/*.md.
+// Round 2 will design the full case-study layout (problem, context, architecture, security, outcome).
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StageTracker from '../../components/home/StageTracker.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { id: p.id }, props: { project: p } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+---
+<BaseLayout title={`${d.title} | AkiliEngine`} description={d.summary}>
+  <article class="wrap py-24">
+    <a href="/#work" class="mono-label hover:text-primary">← All work</a>
+    <p class="mono-label mt-10">{d.category} · {d.year}</p>
+    <h1 class="mt-4 text-[clamp(44px,6vw,88px)] leading-none font-normal tracking-[-.04em]">{d.title}</h1>
+    <div class="mt-6 flex flex-wrap items-center gap-6"><span class="status-tag">{d.statusLabel}</span><StageTracker current={d.stage} /></div>
+    <div class="prose-ae mt-12 max-w-[68ch]"><Content /></div>
+    <dl class="mt-12 grid max-w-3xl gap-6 border-t border-border pt-8 sm:grid-cols-2">
+      <div><dt class="mono-label mb-2">Disciplines</dt><dd>{d.disciplines.join(' · ')}</dd></div>
+      <div><dt class="mono-label mb-2">Stack</dt><dd>{d.stack.join(' · ')}</dd></div>
+    </dl>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-ae :global(p) { font-size: 18px; line-height: 1.75; color: #c3c9d1; margin: 0 0 1.2em; }
+  .prose-ae :global(strong) { color: var(--foreground); font-weight: 500; }
+</style>
