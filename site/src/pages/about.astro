@@ -3,6 +3,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
+import { founder } from '../data/founder';
 
 const values = [
   { title: 'Engineering excellence', body: 'Build properly, document well, test thoroughly and create systems that can evolve.' },
@@ -47,14 +48,23 @@ const values = [
     <p class="mt-6 max-w-[70ch] text-muted-foreground">One operating base, in Dar es Salaam. We serve businesses across East Africa from here and do not have offices in other countries.</p>
   </section>
 
-  <section class="wrap py-20">
+  <section class="wrap py-20" aria-labelledby="founder-title">
     <div class="founder">
-      <div class="portrait" aria-hidden="true"><span class="mono-label">Founder photo</span></div>
+      <div class="who">
+        {founder.photo
+          ? <img class="portrait" src={founder.photo} alt={founder.name} width="640" height="800" loading="lazy" />
+          : <div class="portrait" aria-hidden="true"><span class="mono-label">Founder photo</span></div>}
+        <p class="mt-5 text-lg">{founder.name}</p>
+        <p class="mono-label mt-1">{founder.role}</p>
+      </div>
       <div>
-        <p class="mono-label">[ From the founder ]</p>
-        <!-- PLACEHOLDER: replace with the founder's own words and name before launch (OPEN_QUESTIONS). -->
-        <blockquote class="quote">[Founder's own words on why AkiliEngine exists: to be written by the founder.]</blockquote>
-        <p class="mono-label mt-6">Founder, AkiliEngine · {site.location}</p>
+        <p class="mono-label" id="founder-title">[ From the founder ]</p>
+        <blockquote class="letter">
+          <p class="lead">{founder.lead}</p>
+          {founder.paragraphs.map((para) => <p>{para}</p>)}
+          <p class="closing">{founder.closing}</p>
+        </blockquote>
+        <p class="sign">{founder.name}<span class="mono-label">{founder.role} · {founder.place}</span></p>
       </div>
     </div>
   </section>
@@ -79,13 +89,19 @@ const values = [
   .geo { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--foreground); }
   .geo > div { padding: 22px 20px 0 0; }
   .geo p { margin: 10px 0 0; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -.03em; line-height: 1.1; }
-  .founder { display: grid; grid-template-columns: 320px 1fr; gap: 40px; align-items: center; border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
-  .portrait { aspect-ratio: 4/5; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(160deg, #1a1f27, #11151b); border: 1px dashed var(--border); }
-  .quote { margin: 18px 0 0; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.25; letter-spacing: -.02em; }
+  .founder { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; border: 1px solid var(--border); border-radius: 14px; padding: clamp(22px, 4vw, 48px); background: rgba(16,19,24,.6); }
+  .who { position: sticky; top: 100px; }
+  .letter { margin: 20px 0 0; max-width: 64ch; }
+  .letter p { margin: 0 0 1.1em; font-size: 18px; line-height: 1.75; color: #c3c9d1; }
+  .letter .lead { font-size: clamp(26px, 3vw, 40px); line-height: 1.2; letter-spacing: -.025em; color: var(--foreground); margin-bottom: 1em; }
+  .letter .closing { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; letter-spacing: -.02em; color: var(--primary); font-weight: 500; margin-top: 1.4em; }
+  .sign { display: grid; gap: 6px; margin: 28px 0 0; padding-top: 20px; border-top: 1px solid var(--border); font-size: 18px; }
+  .portrait { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(160deg, #1a1f27, #11151b); border: 1px dashed var(--border); }
   @media (max-width: 1023px) {
     .name, .founder { grid-template-columns: 1fr; }
     .plus { display: none; }
     .values, .geo { grid-template-columns: 1fr; }
     .portrait { max-width: 260px; }
+    .who { position: static; }
   }
 </style>

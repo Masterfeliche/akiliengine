@@ -37,3 +37,8 @@ Answer inline, then move each answer into the relevant doc as CONFIRMED. Updated
 |---|---|---|
 | 19 | Do you want Swahili website content at some point? | Content plan (D-01) |
 | 20 | Approve the wording to replace the garage names on `work.html`? | P-16 when the code freeze lifts |
+
+## Answered
+| Item | Answer |
+|---|---|
+| Founder message for About | Provided by the founder 2026-11-22; published verbatim in `site/src/data/founder.ts`. Photo still needed. |
