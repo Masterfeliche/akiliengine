@@ -12,6 +12,9 @@ Updated 2026-11-22 (v3, after approval of P-01 to P-18). Owner: **F** = founder,
 0g. **F — launch blockers in the new site:** domain; verified email/WhatsApp (Contact page); privacy notice placeholders (retention period, privacy contact, legal name/address) + legal review; ~~founder quote~~ (received 2026-11-22, on About) + founder photo (About); TZS budget bands (P-11); confirm project stages and SmartSlot/AutoBill facts.
 0e. ~~Approve P-21~~ **COMPLETED 2026-11-22.**
 
+0i. **F:** Review the TradeDesk website plan (`docs/website/TRADEDESK_WEBSITE_PLAN.md`); approve or change P-24 to P-27; answer open questions 21–26 (at least 21–23 before build).
+0j. **C:** After approval, build `/products`, `/products/tradedesk` and the homepage feature (plan §7).
+
 ## Founder review
 1. ~~**F:** Review P-01 to P-18~~ **COMPLETED 2026-11-22: all approved.**
 2. **F:** Answer [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). Most urgent for discovery: #2 contact channel, #12–17.

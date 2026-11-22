@@ -32,6 +32,16 @@ Answer inline, then move each answer into the relevant doc as CONFIRMED. Updated
 | 17 | What weekly hours can you give to discovery during the diploma? | Timeline (6–8 weeks assumed) |
 | 18 | Assessment pricing: do you have any reference points (what local consultants or IT firms charge)? | P-15 price band after interviews |
 
+## Akili TradeDesk (new, 2026-11-22)
+| # | Question | Blocks |
+|---|---|---|
+| 21 | What exists of TradeDesk today (designs, prototype, code, data model), and which stage is it at (Concept or Build)? | Status chip, stage tracker, any feature claim |
+| 22 | Status label: Product initiative, In development, or Early access? If early access: who can join and what do they get? | Hero, CTA |
+| 23 | What is OSIRIS, and is there an agreement to use it? | Whether it can be named (P-26) |
+| 24 | "Akili AI" (services) vs "Akili Intelligence" (product platform): keep both and explain, or rename one? | Naming on /products and the capability pages |
+| 25 | Is TradeDesk built entirely by AkiliEngine (clear IP) or with partners? | Ownership statements |
+| 26 | Currency for illustrative figures: TZS, USD or both? | Mock visuals |
+
 ## Website and other
 | # | Question | Blocks |
 |---|---|---|

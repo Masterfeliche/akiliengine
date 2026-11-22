@@ -1,0 +1,112 @@
+# Akili TradeDesk on the Website: Plan
+
+**Status: PROPOSED** (2026-11-22). Nothing is implemented until the founder approves.
+**Source:** founder's *Akili TradeDesk Product Handover* (received 2026-11-22). Founder statements are **CONFIRMED**; everything Claude adds is **PROPOSED**; unknown facts are **OPEN**.
+
+---
+
+## 1. What the repository shows today
+
+| Question | Finding |
+|---|---|
+| Products page? | **None.** Projects live only under Work (`/work/<id>`). Engine 2 isn't visible on the site (noted in the original audit) |
+| TradeDesk code, screenshots or assets? | **None in this repository.** The product's actual implementation can't be inspected from here, so the site can't describe any feature as working |
+| Navigation | Capabilities · Work · Approach · About · Insights |
+| Homepage order | Hero → Capabilities → Work (stacked cards + stage tracker) → Security baseline + Assessment → Founder note → Process |
+| Reusable pieces | Stage tracker (Concept → Build → Pilot → Live), stacked showcase card, corner-bracket panels, mono labels, case-study layout, PageHeader, illustrative SVG "visuals" labelled as such |
+| Enquiry form | No product option. **Form backend is pending P-23**, so demo / early-access requests can't be delivered yet |
+
+## 2. Recommended information architecture
+
+```
+AkiliEngine (company)
+├── Capabilities  /capabilities/<slug>  Engine 1: engineering services (5 divisions)
+├── Products      /products              Engine 2: Akili Intelligence platform overview   ← NEW
+│   └── Akili TradeDesk  /products/tradedesk   first product                              ← NEW
+├── Work          /work/<id>             engineering projects (SmartSlot, AutoBill, AI Lab)
+├── About · Insights · Contact
+```
+
+- **Top nav:** Capabilities · **Products** · Work · About · Insights. "Approach" leaves the top nav; it stays on the homepage and on every capability page. This keeps the nav at 5 items and shows the two engines side by side: *Capabilities* (we build for you) and *Products* (we build our own).
+- **`/products` = Akili Intelligence.** A short platform page: what Business Decision Intelligence means, the hierarchy (AkiliEngine → Akili Intelligence → TradeDesk), and TradeDesk as the first product. It should not imply other products exist yet.
+- **TradeDesk stays out of the Work stack.** Work is engineering projects; mixing a product in would blur the two engines.
+- **Homepage feature:** a new "Products" section placed **after Work, before the Assessment**. The story reads "we engineer systems → we build our own products → start with an assessment". Hero and positioning stay unchanged: Engine 1 is still the year-one revenue focus (P-03v2), so the product shouldn't replace the services message at the top.
+- **Footer:** add a Products column. **Contact:** add "Akili TradeDesk: early access / demo" to "What do you need?" and support `/contact?interest=tradedesk` prefill.
+
+## 3. TradeDesk landing page (`/products/tradedesk`)
+
+Follows the founder's 9 sections, plus two additions (★) that the handover's own rules call for.
+
+| # | Section | Content source | Visual |
+|---|---|---|---|
+| 1 | **Hero:** "Akili TradeDesk", tagline *Intelligence that moves business forward*, one-line proposition, honest status chip + stage tracker, CTA | CONFIRMED (name, tagline, proposition) · OPEN (status) | Illustrative "decision desk" dashboard: landed-cost comparison, stock-risk list, shipment strip. Labelled **"Illustrative interface · sample data"** |
+| 2 | **The problem:** an importer in Dar es Salaam juggling spreadsheets, WhatsApp, email quotes, freight portals, exchange rates and manual cost sums | CONFIRMED (handover §3) | "Fragmented desk" diagram: 7 disconnected sources around one unanswered question |
+| 3 | **The solution:** one connected view of internal records + external intelligence | CONFIRMED | Same diagram, now connected through one core (an animated state change, honouring reduced motion) |
+| 4 | **Three capabilities:** Procurement Intelligence · Inventory & Working Capital Intelligence · Supply Chain Intelligence (scope + business value each) | CONFIRMED (§4), with the handover's own caveats kept in the copy | One illustrative panel per capability (quote comparison; stock & capital exposure; shipment milestones) |
+| 5 | **Akili Intelligence Engine:** internal sources + external sources → validate · combine · analyse → insights | CONFIRMED (§5) | Two-column source diagram flowing into the engine, B-style HUD |
+| 6 | **AI Business Advisor:** "the long-term decision experience" | CONFIRMED as **vision** (§6) | Illustrative chat. The sample answer shows **sources, "fact vs estimate" tags and a "missing data" note**, demonstrating the trust rules. Labelled **"Product vision · not yet available"** unless the founder confirms otherwise |
+| 7 | **Who it's for:** importers, wholesalers, distributors first; retail, manufacturing, logistics later; Tanzania first, East Africa next | CONFIRMED (§7) | Segment cards |
+| ★8 | **How it differs from POS / accounting / ERP:** "records what happened" vs "helps decide what to do", a 3-row comparison (stock, quotations, shipments) | CONFIRMED (§8) | Two-column comparison table |
+| ★9 | **Data, trust & security:** provenance on every insight, facts vs estimates, uncertainty shown, missing data flagged; tenant isolation, access control, secure delivery baseline | CONFIRMED rules (§6, §10) + confirmed baseline (P-13) | Checklist panel (reuses the baseline "console" style) |
+| 10 | **Benefits:** better visibility, more informed purchasing, reduced uncertainty. No guarantees, no numbers | CONFIRMED (§9), worded per §10 | Three statements |
+| 11 | **CTA:** "Request a demonstration" / "Join early access" → `/contact?interest=tradedesk` | OPEN: is there a real early-access programme? | Bracket CTA |
+
+**Status language rule (from §10):** the page shows exactly one status, chosen by the founder, from *Product initiative*, *In development* or *Early access*. "Early access" is used only if a real programme exists (who can join, what they get, how we follow up).
+
+## 4. New visual assets
+
+All built in-house as SVG/HTML in the existing B style, each carrying a visible "Illustrative · sample data" label, with placeholder names ("Supplier A/B/C", "Product 104") and no real company names, prices, rates or ports presented as live.
+
+1. TradeDesk wordmark lockup: type-based "AKILI TRADEDESK" in Geist, with an "Akili Intelligence" eyebrow (no new logo needed now)
+2. Hero decision-desk dashboard
+3. Fragmented → connected desk diagram (problem/solution)
+4. Three capability panels
+5. Intelligence-engine source diagram
+6. AI Advisor illustrative conversation
+7. Homepage product feature card (a compact version of #2)
+
+**Replace with real screenshots** as soon as a working build exists.
+
+## 5. Confirmed vs proposed vs open
+
+**CONFIRMED (founder handover):**
+- Product name, tagline, Engine 2 placement, hierarchy
+- The problem, the three capabilities and their scope, the intelligence engine's internal and external sources
+- The AI Advisor as part of the vision, target segments and market order, the differentiation from ERP
+- The credibility rules (§10)
+
+**PROPOSED (Claude):**
+- The IA and URLs
+- Removing "Approach" from the top nav
+- Homepage placement after Work
+- The two added sections (★8, ★9)
+- All page copy beyond the handover text, and the visual approach
+- The validation link in §6 below
+
+**OPEN (founder must answer before launch):**
+1. **Current state:** what exists today (designs, prototype, code, data model)? Which stage: Concept or Build?
+2. **Status label:** Product initiative, In development, or Early access? If early access, what does it include?
+3. **OSIRIS:** what is it, and is there an agreement to use it? *Recommendation:* don't name OSIRIS (or any source) publicly until there's a written agreement or a working integration. Describe it as "external market, currency, trade and logistics sources (being evaluated)".
+4. **Naming overlap:** *Akili AI* (services division) vs *Akili Intelligence* (product platform). Visitors may confuse them. Keep both and explain them on `/products`, or rename one?
+5. **Ownership:** is TradeDesk being built entirely by AkiliEngine (clear IP), or with partners?
+6. **Currency and units** for illustrative figures: TZS, USD, or both?
+
+## 6. Strategic note (advisor)
+
+TradeDesk targets **importers, wholesalers and distributors**, which overlaps directly with the confirmed discovery segment **wholesale & distribution** (P-04v2) and its hypotheses (stock variance W1, debtors W2, payment reconciliation W3, owner reporting W4).
+
+- **Opportunity:** use the 12–15 wholesale interviews to validate TradeDesk's core problems (supplier selection, landed cost, replenishment, working capital). Add 3–4 import-specific questions to the guide. This keeps TradeDesk inside the confirmed product framework (P-05v2, Stage R → V) instead of beside it.
+- **Website role:** the TradeDesk page should **recruit validation conversations** ("help shape TradeDesk") rather than imply a finished product. Its CTA can feed the discovery long list.
+- **Risk:** featuring a product prominently before it works can confuse SME buyers about what AkiliEngine sells today, and stretches founder time across Engine 1 delivery, the diploma, discovery and a product. Keeping TradeDesk after Work on the homepage, with honest status, manages the first risk; the second is a founder decision.
+
+## 7. Implementation plan (after approval)
+
+1. **Data:** `src/data/products.ts` holding the Akili Intelligence and TradeDesk content, status and stage in one place, so the homepage, `/products` and the TradeDesk page never disagree.
+2. **Visuals:** 7 SVG components in `src/components/visuals/tradedesk/`, labelled illustrative.
+3. **Pages:** `/products` and `/products/tradedesk`, using the existing PageHeader, StageTracker, panels and tokens. No new design system.
+4. **Homepage:** a `ProductFeature.astro` section after `WorkStack`.
+5. **Navigation:** nav, footer and Contact (interest option + `?interest=` prefill via a small CSP-safe script).
+6. **Verify:** build; desktop and phone screenshots; link and anchor crawl; CSP violations; tap targets; check that every illustrative visual carries its label.
+7. **Docs:** decision log, open questions, handover. One commit per step group.
+
+Estimated effort: one working session for 1–6 once the open questions (especially #1–#3) are answered. Placeholders can be used for #4–#6.

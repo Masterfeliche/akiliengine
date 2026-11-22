@@ -12,6 +12,7 @@ Statuses used everywhere: **CONFIRMED · PROPOSED · IN PROGRESS · COMPLETED ·
 | Engineering | [engineering/SECURE_DELIVERY_BASELINE.md](engineering/SECURE_DELIVERY_BASELINE.md) | Minimum security practices on every project |
 | Website | [website/WEBSITE_AUDIT.md](website/WEBSITE_AUDIT.md) | Release 1.0.0 audit and vision fit |
 | Website | [website/WEBSITE_ROADMAP.md](website/WEBSITE_ROADMAP.md) | Phased improvement plan |
+| Website | [website/TRADEDESK_WEBSITE_PLAN.md](website/TRADEDESK_WEBSITE_PLAN.md) | How Akili TradeDesk joins the site |
 | Management | [management/DECISION_LOG.md](management/DECISION_LOG.md) | Confirmed vs proposed decisions |
 | Management | [management/OPEN_QUESTIONS.md](management/OPEN_QUESTIONS.md) | What the founder needs to answer |
 | Management | [management/NEXT_ACTIONS.md](management/NEXT_ACTIONS.md) | Prioritised to-do |
