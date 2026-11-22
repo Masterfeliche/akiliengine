@@ -18,6 +18,7 @@ Never move an entry to CONFIRMED without the founder's explicit approval. On 202
 | C-09 | No fabricated claims; prototypes and concepts labelled honestly | |
 | C-10 | Workflow Analyze → Plan → Execute → Verify → Finalize; a ChatGPT handover after major sessions | |
 | C-11 | No website code changes until the founder approves (instruction of 2026-11-22) | **Lifted for approved items** on 2026-11-22 by approval of P-02, P-07, P-09, P-16. Implementation still follows Plan → Execute → Verify, with before/after evidence for the founder |
+| C-12 | **Website re-engineering and redesign** on a new stack: **Astro + shadcn design system**. Professional redesign; inspiration from multiple sources (Dribbble first); **cosmos.studio is the benchmark** (inspiration, not cloning); choose from mockup variations | Founder instruction, 2026-11-22. **Supersedes P-10** (stay static HTML) |
 
 ## Confirmed: founder approval of proposals (2026-11-22)
 
@@ -34,7 +35,7 @@ All entries below: **CONFIRMED 2026-11-22**. "Origin" shows who proposed each on
 | P-07 | Website Phase 0 fixes (WEBSITE_ROADMAP v2) | Claude | Launch blockers | — | — |
 | P-08 | Netlify Forms as the first form backend | Claude | Same origin, no CSP change | Formspree; custom backend | Netlify becomes a data processor |
 | P-09 | Raise minimum text sizes; fix low-contrast grey | Claude | Phone readability, WCAG AA | Leave as is | Slight change to the visual density |
-| P-10 | Stay static; revisit Astro if content grows | Claude | Fast, secure, cheap | Next.js; Astro now | Manual duplication of header and footer |
+| ~~P-10~~ | ~~Stay static; revisit Astro if content grows~~ **SUPERSEDED by C-12** | Claude | Fast, secure, cheap | Next.js; Astro now | Manual duplication of header and footer |
 | P-11 | TZS budget bands on the enquiry form | Claude | Local buyers price in TZS | USD only | — |
 | P-12 | **Paid pilots; public case-study permission as a separate opt-in agreement**, never a condition of the pilot | Founder + ChatGPT (refines Claude's v1, which bundled them) | Respects client choice; cleaner consent | Bundle in the pilot contract (v1) | Fewer case studies |
 | P-13 | **Secure delivery baseline** on all software projects ([SECURE_DELIVERY_BASELINE.md](../engineering/SECURE_DELIVERY_BASELINE.md)) | Founder + ChatGPT; draft by Claude | Makes the motto real in every deliverable | Security only as a paid add-on | Adds effort to small projects. Use "N/A with reason" |
@@ -46,7 +47,10 @@ All entries below: **CONFIRMED 2026-11-22**. "Origin" shows who proposed each on
 
 ## Proposed (awaiting approval)
 
-_None open._
+| ID | Proposal | Origin | Reason | Alternatives considered | Risks |
+|---|---|---|---|---|---|
+| P-19 | **Homepage direction B · Mission Control**, borrowing A's stacked project showcase and calmer type scale (see `design/mockups/README.md`) | Claude, 22 Nov | Only direction whose design demonstrates systems + security + hardware; uses the existing palette; turns the security baseline into visual proof | A (closest to Cosmos, generic); C (most distinctive, light); D (serif, softer) | Can feel military if overdone; tone it down |
+| P-20 | **Astro + shadcn implementation approach:** Astro static output (Netlify stays static). Tailwind v4 with the chosen tokens as the shadcn theme. shadcn/ui React components **only as islands** where interaction is needed (mobile nav Sheet, Tabs, enquiry form, Dialog); everything else is plain Astro components (zero JS). Content collections (MDX) for case studies and Insights. Self-hosted fonts. Build in a new `site/` folder; the current release stays live until the new site reaches parity | Claude, 22 Nov | Keeps the speed and security of a static site while gaining components and a content system | Full React/Next.js (server runtime, heavier); shadcn everywhere (ships unnecessary JS) | Learning curve; the CSP needs care for Astro's inline scripts; React islands add JS weight |
 
 ## Superseded
 

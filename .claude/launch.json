@@ -4,8 +4,26 @@
     {
       "name": "akiliengine-site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8000", "--directory", "akiliengine-production-release"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8000",
+        "--directory",
+        "akiliengine-production-release"
+      ],
       "port": 8000
+    },
+    {
+      "name": "akiliengine-mockups",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8002",
+        "--directory",
+        "design/mockups"
+      ],
+      "port": 8002
     }
   ]
 }

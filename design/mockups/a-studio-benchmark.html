@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · Studio Benchmark — AkiliEngine mockup</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+<style>
+/* shadcn-style tokens */
+:root{
+  --background:#0e0e0f; --foreground:#f3f1ec;
+  --card:#19191b; --card-2:#202023; --muted:#8f8f94; --muted-foreground:#a7a7ad;
+  --border:rgba(243,241,236,.09); --primary:#ff824d; --primary-foreground:#141110;
+  --accent:#438dff; --radius:22px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--background);color:var(--foreground);font-family:Switzer,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1320px,calc(100% - 40px));margin:0 auto}
+/* nav */
+.nav{position:sticky;top:12px;z-index:20;margin-top:12px}
+.nav .bar{display:flex;align-items:center;gap:28px;padding:12px 12px 12px 22px;background:rgba(32,32,35,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.06em;font-size:14px}
+.logo i{width:14px;height:14px;border:2px solid var(--primary);transform:rotate(45deg);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:2px;background:var(--primary)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 auto;padding:0;font-size:15px;color:#d8d6d1}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:12px;font-weight:500;font-size:15px}
+.btn-primary{background:var(--foreground);color:#111}
+.btn-ghost{border:1px solid rgba(243,241,236,.18)}
+/* hero */
+.hero{padding:84px 0 40px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-foreground)}
+h1{font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:-.035em;font-weight:500;margin:22px 0 0;max-width:20ch}
+h1 em{font-style:normal;color:var(--muted)}
+.hero-row{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-top:36px}
+.lead{font-size:20px;line-height:1.55;color:#cfcdc8;max-width:34ch;margin:0}
+.hero-ctas{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.reel{margin-top:56px;height:min(62vh,620px);border-radius:28px;background:radial-gradient(ellipse at 70% 30%,rgba(255,130,77,.22),transparent 45%),radial-gradient(ellipse at 20% 80%,rgba(67,141,255,.16),transparent 45%),#141416;border:1px solid var(--border);position:relative;overflow:hidden}
+.reel svg{position:absolute;inset:0;width:100%;height:100%}
+.reel .cap{position:absolute;left:28px;bottom:24px;font-size:13px;color:var(--muted-foreground);letter-spacing:.08em;text-transform:uppercase}
+.reel .cap2{position:absolute;right:28px;bottom:24px;font-size:13px;color:var(--muted-foreground)}
+.orb{transform-origin:50% 50%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* sections */
+section{padding:110px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+h2{font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.03em;font-weight:500;margin:14px 0 0}
+.sec-head p{color:var(--muted-foreground);font-size:18px;line-height:1.6;margin:0;max-width:44ch;justify-self:end}
+/* tabs panel (shadcn Tabs) */
+.panel{background:#000;border:1px solid var(--border);border-radius:28px;padding:28px}
+.tabs{display:inline-flex;gap:6px;padding:5px;background:var(--card);border-radius:14px;margin-bottom:22px}
+.tabs button{border:0;background:transparent;color:var(--muted-foreground);font:inherit;font-size:15px;padding:9px 16px;border-radius:10px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--foreground);color:#111}
+.row{display:grid;grid-template-columns:1.1fr 1fr 220px;gap:28px;align-items:center;padding:26px 6px;border-top:1px solid var(--border)}
+.row h3{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:500;letter-spacing:-.02em;margin:0}
+.row h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--primary)}
+.row p{margin:0;color:var(--muted-foreground);font-size:16px;line-height:1.6}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{font-size:13px;padding:6px 11px;border-radius:999px;background:var(--card-2);color:#d6d4cf}
+.thumb{height:110px;border-radius:14px;background:linear-gradient(135deg,#25252a,#161618);border:1px solid var(--border);position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:18px;border:1px dashed rgba(243,241,236,.14);border-radius:8px}
+.hidden{display:none}
+/* stacked work */
+.stack{position:relative}
+.work-card{position:sticky;top:96px;height:min(76vh,640px);margin-bottom:28px;border-radius:28px;border:1px solid var(--border);overflow:hidden;display:grid;grid-template-columns:200px 1fr 200px;align-items:center;background:var(--background)}
+.work-card .side{padding:28px;font-size:13px;color:var(--muted-foreground);line-height:1.8}
+.work-card .side b{display:block;color:var(--foreground);font-weight:500;font-size:15px}
+.work-card .stage{height:88%;border-radius:22px;position:relative;display:grid;place-items:center;overflow:hidden}
+.w1 .stage{background:#202a22} .w2 .stage{background:#2a221c} .w3 .stage{background:#1d2130}
+.chip{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(20,20,22,.7);backdrop-filter:blur(10px);font-size:14px}
+.status{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,130,77,.5);color:#ffb08f}
+.device{width:62%;aspect-ratio:16/10;border-radius:14px;background:#0f0f11;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px rgba(0,0,0,.45);padding:16px;display:grid;grid-template-columns:70px 1fr;gap:12px}
+.device .s{background:#18181b;border-radius:8px}
+.device .m{display:grid;grid-template-rows:20px 1fr 1fr;gap:10px}
+.device .m div{background:#1d1d21;border-radius:8px}
+.device .m div:first-child{width:40%;background:#2a2a30}
+/* security + offer */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:36px}
+.card h3{font-size:30px;font-weight:500;letter-spacing:-.02em;margin:10px 0 14px}
+.card p{color:var(--muted-foreground);font-size:16px;line-height:1.65;margin:0}
+.check{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.check li{display:flex;gap:12px;font-size:16px;color:#dedcd7}
+.check li::before{content:"✓";color:var(--primary)}
+.fine{margin-top:18px!important;font-size:13px!important;color:var(--muted)!important}
+.offer{background:var(--foreground);color:#141414}
+.offer p,.offer .check li{color:#3a3a3d}
+.offer .btn{background:#141414;color:var(--foreground);margin-top:26px}
+.kick-dark{color:#6b6b70}
+/* founder */
+.founder{display:grid;grid-template-columns:360px 1fr;gap:40px;background:linear-gradient(120deg,#1b1b1e,#151517);border:1px solid var(--border);border-radius:28px;padding:22px}
+.portrait{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(160deg,#2d2a28,#1b1918);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:20px}
+.founder blockquote{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.2;letter-spacing:-.02em;font-weight:500;align-self:center}
+.founder blockquote small{display:block;margin-top:22px;font-size:15px;color:var(--muted-foreground);letter-spacing:0}
+/* cta + footer */
+.cta{text-align:center;padding:150px 0}
+.cta h2{font-size:clamp(44px,7vw,96px);max-width:14ch;margin:16px auto 34px}
+footer{border-top:1px solid var(--border);padding:44px 0 60px;color:var(--muted-foreground);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+@media(max-width:900px){
+  .nav ul{display:none}.hero-row,.sec-head,.duo,.founder{grid-template-columns:1fr}.hero-ctas{justify-content:flex-start}.sec-head p{justify-self:start}
+  .row{grid-template-columns:1fr}.thumb{display:none}
+  .work-card{grid-template-columns:1fr;height:auto;position:relative;top:0;padding-bottom:20px}.work-card .side{padding:18px 24px}.work-card .stage{height:320px;margin:0 16px}
+}
+</style>
+</head>
+<body>
+<header class="nav wrap"><div class="bar">
+  <a class="logo" href="#"><i></i>AKILIENGINE</a>
+  <ul><li>Capabilities</li><li>Work</li><li>Approach</li><li>About</li><li>Insights</li></ul>
+  <a class="btn btn-primary" href="#offer">Book an assessment</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="kicker">Deep technology engineering · Dar es Salaam, Tanzania</div>
+  <h1>Secure business systems. <em>Intelligent operations.</em> Connected payments.</h1>
+  <div class="hero-row">
+    <p class="lead">We design, engineer and secure the systems growing East African businesses run on: orders, stock, invoicing, payments and reporting.</p>
+    <div class="hero-ctas"><a class="btn btn-primary" href="#offer">Book an assessment ↗</a><a class="btn btn-ghost" href="#work">See our work</a></div>
+  </div>
+  <div class="reel">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="rgba(243,241,236,.06)"><path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200M200 0V600M400 0V600M600 0V600M800 0V600M1000 0V600"/></g>
+      <g class="orb" fill="none" stroke="rgba(243,241,236,.35)">
+        <ellipse cx="600" cy="300" rx="330" ry="120"/><ellipse cx="600" cy="300" rx="330" ry="120" transform="rotate(60 600 300)"/><ellipse cx="600" cy="300" rx="330" ry="120" transform="rotate(-60 600 300)"/>
+      </g>
+      <circle cx="600" cy="300" r="64" fill="#ff824d" opacity=".9"/><circle cx="600" cy="300" r="110" fill="none" stroke="#ff824d" stroke-opacity=".35"/>
+      <g fill="#f3f1ec" font-family="Switzer" font-size="15" opacity=".8"><text x="250" y="190">Studio</text><text x="900" y="170">Systems</text><text x="960" y="430">AI</text><text x="220" y="450">Secure</text><text x="585" y="110">Edge</text></g>
+    </svg>
+    <span class="cap">Five disciplines · one engineered system</span>
+    <span class="cap2">Built in Dar es Salaam. Engineered for East Africa.</span>
+  </div>
+</div></section>
+
+<section id="capabilities"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker">Capabilities</div><h2>One team across the whole system.</h2></div><p>Design, software, AI, security and connected hardware, handled by one engineering team so your system isn't stitched together from different vendors.</p></div>
+  <div class="panel">
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="cap">Capabilities <sup>5</sup></button><button role="tab" aria-selected="false" data-t="ind">Industries <sup>2</sup></button></div>
+    <div data-p="cap">
+      <div class="row"><div><h3>Akili Systems</h3><div class="pills"><span class="pill">Business systems</span><span class="pill">APIs</span><span class="pill">Payments</span><span class="pill">SaaS</span></div></div><p>The software your operations run on: orders, inventory, invoicing, payments and reporting, built to be maintained.</p><div class="thumb"></div></div>
+      <div class="row"><div><h3>Akili Studio</h3><div class="pills"><span class="pill">Product discovery</span><span class="pill">UX/UI</span><span class="pill">Design systems</span></div></div><p>Interfaces your staff and customers can actually use, designed with them and not just for them.</p><div class="thumb"></div></div>
+      <div class="row"><div><h3>Akili Secure</h3><div class="pills"><span class="pill">Secure delivery</span><span class="pill">Security reviews</span><span class="pill">Authorized testing</span></div></div><p>Security built into every system we ship. Formal testing only with written authorization and agreed scope.</p><div class="thumb"></div></div>
+      <div class="row"><div><h3>Akili AI</h3><div class="pills"><span class="pill">Automation</span><span class="pill">Document intelligence</span><span class="pill">Assistants</span></div></div><p>AI where it measurably helps: fewer manual steps, faster answers, better decisions.</p><div class="thumb"></div></div>
+      <div class="row"><div><h3>Akili Edge</h3><div class="pills"><span class="pill">IoT</span><span class="pill">Embedded</span><span class="pill">Monitoring</span></div></div><p>Sensors, devices and firmware connected to the software that runs the business.</p><div class="thumb"></div></div>
+    </div>
+    <div data-p="ind" class="hidden">
+      <div class="row"><div><h3>Wholesale & distribution</h3></div><p>Stock, credit sales, payment reconciliation and owner reporting. <i>Research in progress.</i></p><div class="thumb"></div></div>
+      <div class="row"><div><h3>Garages & service centres</h3></div><p>Job cards, parts, invoicing and payments. <i>Research in progress.</i></p><div class="thumb"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="work" style="padding-top:40px"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker">Work</div><h2>Selected work, with honest status.</h2></div><p>Every project is shown at its real stage: concept, prototype, pilot or launched.</p></div>
+  <div class="stack">
+    <article class="work-card w1"><div class="side"><b>2025–26</b>Year</div><div class="stage"><span class="chip">SmartSlot <span class="status">Prototype</span></span><div class="device"><div class="s"></div><div class="m"><div></div><div></div><div></div></div></div></div><div class="side" style="text-align:right"><b>Connected mobility</b>IoT · FastAPI · PostgreSQL</div></article>
+    <article class="work-card w2"><div class="side"><b>2025–26</b>Year</div><div class="stage"><span class="chip">AutoBill <span class="status">Diploma project</span></span><div class="device"><div class="s"></div><div class="m"><div></div><div></div><div></div></div></div></div><div class="side" style="text-align:right"><b>Business systems</b>Multi-tenant · Snippe payments</div></article>
+    <article class="work-card w3"><div class="side"><b>Ongoing</b>Year</div><div class="stage"><span class="chip">AI & Automation Lab <span class="status">Exploration</span></span><div class="device"><div class="s"></div><div class="m"><div></div><div></div><div></div></div></div></div><div class="side" style="text-align:right"><b>Applied intelligence</b>Agents · RAG · Automation</div></article>
+  </div>
+</div></section>
+
+<section id="offer"><div class="wrap">
+  <div class="duo">
+    <div class="card"><div class="kicker">How we build</div><h3>Security isn't an add-on. It's how we build.</h3><p>Every system we deliver follows our secure delivery baseline.</p>
+      <ul class="check"><li>Threat review of logins, payments and admin flows</li><li>Server-side authorization and tenant isolation, tested</li><li>Verified payment callbacks and audit logs</li><li>Backups configured and a restore tested before launch</li></ul>
+      <p class="fine">An engineering standard, not a penetration test or certification.</p></div>
+    <div class="card offer"><div class="kicker kick-dark">Start here</div><h3>Business Systems & Security Assessment</h3><p>A fixed-scope review of how your orders, stock, invoices and payments work today, and where time, money and data are being lost.</p>
+      <ul class="check"><li>Map of your current process and tools</li><li>Losses, risks and data-handling gaps</li><li>Prioritised improvement roadmap</li><li>A fixed quote for the next step</li></ul>
+      <p class="fine" style="color:#55555a!important">Non-intrusive: no scanning or testing of your systems.</p><a class="btn" href="#">Book an assessment ↗</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="founder"><div class="portrait">Founder portrait<br>(real photo, if approved)</div>
+    <blockquote>“[Founder's own words on why AkiliEngine exists: to be written by the founder.]”<small>Founder, AkiliEngine · Dar es Salaam</small></blockquote></div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <div class="kicker">Start a conversation</div>
+  <h2>What should your business run on?</h2>
+  <a class="btn btn-primary" href="#offer">Book an assessment ↗</a>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© AkiliEngine · Engineering Intelligence. Securing the Future.</span><span>Based in Dar es Salaam, Tanzania · Serving East Africa</span></div></footer>
+<script>
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-p]').forEach(p=>p.classList.toggle('hidden',p.dataset.p!==b.dataset.t))});
+</script>
+</body>
+</html>

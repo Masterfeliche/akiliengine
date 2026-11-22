@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AkiliEngine — Homepage directions</title>
+<style>
+:root{--bg:#0b0d10;--fg:#f3f1ec;--muted:#9aa3ae;--line:rgba(243,241,236,.12);--o:#ff824d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+header strong{margin-right:auto;font-weight:600}
+button{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.w{font-size:13px;color:var(--muted)}
+p.note{margin:0;padding:10px 16px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+iframe{display:block;width:100%;height:calc(100vh - 100px);border:0;margin:0 auto;background:#fff;transition:width .2s}
+</style>
+</head>
+<body>
+<header>
+  <strong>Homepage directions</strong>
+  <button data-src="a-studio-benchmark.html" aria-pressed="true">A · Studio Benchmark</button>
+  <button data-src="b-mission-control.html">B · Mission Control</button>
+  <button data-src="c-swiss-editorial.html">C · Swiss Editorial</button>
+  <button data-src="d-trust-lab.html">D · Trust Lab</button>
+  <span class="w">View:</span><button data-w="100%" aria-pressed="true">Desktop</button><button data-w="390px">Phone</button>
+</header>
+<p class="note">Same honest content in all four; only the design differs. Placeholders (founder quote, project screenshots) will be replaced with real material.</p>
+<iframe id="f" src="a-studio-benchmark.html" title="Mockup preview"></iframe>
+<script>
+const f=document.getElementById('f');
+document.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{f.src=b.dataset.src;document.querySelectorAll('[data-src]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{f.style.width=b.dataset.w;document.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>
+</body>
+</html>

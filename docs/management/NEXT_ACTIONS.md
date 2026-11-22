@@ -2,7 +2,13 @@
 
 Updated 2026-11-22 (v3, after approval of P-01 to P-18). Owner: **F** = founder, **C** = Claude.
 
-## Now: founder review
+## Now: redesign (C-12)
+0a. **F:** Choose a homepage direction (A/B/C/D, or a blend) in `design/mockups/` (recommendation: P-19).
+0b. **F:** Approve the Astro + shadcn implementation approach (P-20).
+0c. **C:** After the choice, run round 2 on the chosen direction: a division page, a case study, contact, mobile.
+0d. **C:** Scaffold Astro + Tailwind + shadcn in `site/`; port the content; reach parity; then switch the deployment.
+
+## Founder review
 1. ~~**F:** Review P-01 to P-18~~ **COMPLETED 2026-11-22: all approved.**
 2. **F:** Answer [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). Most urgent for discovery: #2 contact channel, #12–17.
 3. **F:** Optional: put the interview questions into your own words before the pilot interviews (plan approved).
