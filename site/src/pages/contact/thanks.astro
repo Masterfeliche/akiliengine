@@ -1,0 +1,11 @@
+---
+// Netlify Forms redirects here only after it has accepted a submission (no-JS path).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+---
+<BaseLayout title="Enquiry received | AkiliEngine">
+  <meta name="robots" content="noindex" slot="head" />
+  <PageHeader crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact' }, { label: 'Received' }]} label="Enquiry received" title="Thank you. We have your enquiry." intro="It has reached AkiliEngine. We'll read it carefully and reply by email with a sensible next step.">
+    <div class="mt-10 flex flex-wrap gap-4"><a class="bracket" href="/">← Home</a><a class="bracket" href="/#work">View work</a></div>
+  </PageHeader>
+</BaseLayout>

@@ -25,5 +25,10 @@ npm run preview  # serve the built site
 - Keep the Content-Security-Policy strict (`security.csp` in `astro.config.mjs`). Before adding a shadcn/Radix **overlay** component (Dialog, Sheet, Select, Popover), follow P-21 (confirmed): build overlays on native `<dialog>`, because their runtime `<style>` injection is blocked by the policy.
 - Fonts are self-hosted via `@fontsource`; don't add remote font links.
 
-## Status
-Homepage ported and verified. About, Insights and Contact are holding pages until round 2.
+## Status (2026-11-22)
+Built: homepage, `/capabilities/<slug>` (5, from `src/data/divisions.ts`), `/work/<id>` case studies (from Markdown), About, Contact (Netlify Forms), `/contact/thanks`, draft Privacy notice, 404. Insights is a holding page.
+
+**Before launch:** fill every `[bracketed]` placeholder and `TODO(founder)` comment (`grep -rn "TODO(founder)\|\[.*to be confirmed" src`), set `site` in `astro.config.mjs`, and add the Netlify build config for this folder.
+
+## Contact form
+Netlify Forms (`data-netlify="true"`, form name `enquiry`, honeypot `company_website`). It only works on a Netlify deploy; locally it correctly reports that it could not confirm sending.

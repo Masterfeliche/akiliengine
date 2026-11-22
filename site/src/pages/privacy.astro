@@ -1,0 +1,28 @@
+---
+// DRAFT privacy notice for the enquiry form (Phase 0 item 0.4). Items in [brackets] need founder input
+// and the whole notice needs legal review (Tanzania Personal Data Protection Act 2022: ASSUMPTION that it applies).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<BaseLayout title="Privacy notice | AkiliEngine" description="How the AkiliEngine website handles the information you share with us.">
+  <PageHeader crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy notice' }]} label="Privacy notice" title="How we handle your information." intro="This notice covers this website and the enquiry form. It is written to be read, not to hide anything." />
+
+  <article class="wrap prose-notice pb-28">
+    <section><h2>What we collect</h2><p>When you send an enquiry we receive what you type: your name, email, and optionally phone/WhatsApp, organisation, industry, budget range, timeline and your message. We collect nothing else through the form.</p></section>
+    <section><h2>Why we collect it</h2><p>Only to understand your enquiry and reply to it. We do not sell it, use it for advertising or add you to a mailing list.</p></section>
+    <section><h2>Who processes it</h2><p>Enquiries are received through Netlify Forms, operated by Netlify, Inc., which hosts this website and stores submissions on our behalf. Netlify's own privacy terms apply to that processing. Within AkiliEngine, only the people who respond to enquiries can see them.</p></section>
+    <section><h2>How long we keep it</h2><p>[Retention period to be confirmed by AkiliEngine, e.g. deleted after a set period if no engagement follows.]</p></section>
+    <section><h2>Cookies and analytics</h2><p>This website does not set advertising or analytics cookies and loads no third-party trackers. Fonts are served from this website itself. If that changes, this notice will be updated first.</p></section>
+    <section><h2>Technical logs</h2><p>Our hosting provider may record standard request information (such as IP address, browser and time of request) in server logs for security and reliability.</p></section>
+    <section><h2>Your choices</h2><p>You can ask us to show you, correct or delete the details you sent. [Contact address for privacy requests to be confirmed.]</p></section>
+    <section><h2>Who we are</h2><p>[Registered legal name and address of AkiliEngine to be confirmed], Dar es Salaam, Tanzania.</p></section>
+    <p class="mono-label mt-12">Last updated: [date of publication]</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose-notice { max-width: 760px; margin-inline: max(24px, calc((100% - 1360px) / 2)); }
+  section { padding: 26px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; margin: 0 0 10px; }
+  p { margin: 0; font-size: 17px; line-height: 1.7; color: #c3c9d1; }
+</style>

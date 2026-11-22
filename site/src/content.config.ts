@@ -19,6 +19,12 @@ const projects = defineCollection({
     visual: z.enum(['smartslot', 'autobill', 'ailab']),
     tone: z.enum(['green', 'orange', 'blue']),
     linkLabel: z.string(),
+    // Case-study sections (all optional so a project can be published before every section is known).
+    problem: z.string().optional(),
+    context: z.string().optional(),
+    architecture: z.array(z.object({ layer: z.string(), detail: z.string() })).optional(),
+    security: z.array(z.string()).optional(),
+    next: z.string().optional(),
   }),
 });
 

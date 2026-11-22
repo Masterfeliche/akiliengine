@@ -5,7 +5,7 @@ import MobileNav from './MobileNav.astro';
 ---
 <header class="sticky top-0 z-40 border-b border-border bg-background/75 backdrop-blur-md">
   <div class="wrap flex h-[68px] items-center gap-8">
-    <a href="/" aria-label="AkiliEngine home"><Logo /></a>
+    <a href="/" aria-label="AkiliEngine home" class="-my-2 block py-3"><Logo /></a>
     <nav aria-label="Main" class="mx-auto hidden gap-8 lg:flex">
       {nav.map((item) => (
         <a href={item.href} class="mono-label text-[#c9ced5] transition-colors hover:text-primary">{item.label}</a>

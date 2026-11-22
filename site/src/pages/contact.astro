@@ -1,7 +1,119 @@
 ---
+// Enquiry form handled by Netlify Forms (P-08). Netlify detects the form at deploy time from this static HTML.
+// Rule (blueprint Part 13): never tell the visitor an enquiry was sent unless the server confirmed it.
+// Works without JavaScript (native POST → /contact/thanks/ only on success); with JS it submits in place.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Holding from '../components/Holding.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { divisions, site } from '../data/site';
+
+const industries = ['Wholesale & distribution', 'Garages & service centres', 'Retail & commerce', 'Logistics & transport', 'Healthcare', 'Education', 'Hospitality', 'Financial services', 'Manufacturing', 'Other'];
+const interests = ['Business Systems & Security Assessment', ...divisions.map((d) => d.name), 'Not sure yet'];
+// TODO(founder): add TZS bands (P-11) once price ranges are decided; USD bands carried over from release 1.0.0.
+const budgets = ['Under USD 1,000', 'USD 1,000–5,000', 'USD 5,000–15,000', 'USD 15,000+', 'To be discussed'];
+const timelines = ['As soon as possible', 'Within 1–3 months', 'Within 3–6 months', 'Just exploring'];
 ---
-<BaseLayout title="Contact | AkiliEngine">
-  <Holding label="Contact" title="Book a Business Systems & Security Assessment." body="The enquiry form is being rebuilt so submissions reach AkiliEngine directly and are confirmed only when received. Official contact details will appear here once confirmed." />
+<BaseLayout title="Contact | AkiliEngine" description="Book a Business Systems & Security Assessment or tell AkiliEngine about your project.">
+  <PageHeader crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} label="Start here" title="Tell us what your business runs on." intro="Describe the problem, not the solution. You don't need a technical specification. We'll reply with a sensible next step, often a Business Systems & Security Assessment." />
+
+  <section class="wrap grid gap-10 pb-28 lg:grid-cols-[1fr_1.35fr]">
+    <aside class="side">
+      <div class="panel">
+        <span class="status-tag">Start here</span>
+        <h2>Business Systems &amp; Security Assessment</h2>
+        <ol><li>Map your process and tools</li><li>Find where time, money and data leak</li><li>Review basic security and data handling</li><li>Prioritised roadmap and a fixed quote</li></ol>
+        <p class="mono-label">Non-intrusive: no scanning or testing of your systems.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>{site.location}</dd></div>
+        <div><dt>Serving</dt><dd>Businesses across {site.market}</dd></div>
+        <!-- TODO(founder): add the verified email / WhatsApp here once confirmed (OPEN_QUESTIONS #2). Never invent one. -->
+      </dl>
+    </aside>
+
+    <form name="enquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company_website" class="form" id="enquiry-form" novalidate>
+      <input type="hidden" name="form-name" value="enquiry" />
+      <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+
+      <div class="row">
+        <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" maxlength="100" required /></div>
+        <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required /></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" /></div>
+        <div class="field"><label for="organization">Organisation</label><input id="organization" name="organization" autocomplete="organization" maxlength="160" /></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="industry">Industry</label><select id="industry" name="industry"><option value="">Select…</option>{industries.map((o) => <option>{o}</option>)}</select></div>
+        <div class="field"><label for="interest">What do you need? *</label><select id="interest" name="interest" required><option value="">Select…</option>{interests.map((o) => <option>{o}</option>)}</select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="budget">Indicative budget</label><select id="budget" name="budget"><option value="">Prefer not to say</option>{budgets.map((o) => <option>{o}</option>)}</select></div>
+        <div class="field"><label for="timeline">Timeline</label><select id="timeline" name="timeline"><option value="">Select…</option>{timelines.map((o) => <option>{o}</option>)}</select></div>
+      </div>
+      <div class="field"><label for="message">What are you trying to build, improve or protect? *</label><textarea id="message" name="message" rows="6" maxlength="4000" required></textarea></div>
+      <label class="consent"><input type="checkbox" name="consent" value="yes" required /> <span>I agree that AkiliEngine may use these details to respond to my enquiry, as described in the <a href="/privacy">privacy notice</a>. *</span></label>
+
+      <button type="submit" class="bracket bracket-solid submit">Send enquiry ↗</button>
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      <p class="mono-label">Fields marked * are required.</p>
+    </form>
+  </section>
 </BaseLayout>
+
+<script>
+  const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  if (form && status) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+      btn?.setAttribute('disabled', '');
+      status.dataset.state = 'pending';
+      status.textContent = 'Sending…';
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+        const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        if (!res.ok) throw new Error(String(res.status));
+        status.dataset.state = 'ok';
+        status.textContent = 'Received. Thank you. Your enquiry has reached AkiliEngine and we will reply by email.';
+        form.reset();
+      } catch {
+        status.dataset.state = 'error';
+        status.textContent = 'We could not confirm that your enquiry was sent. Please try again in a moment.';
+      } finally {
+        btn?.removeAttribute('disabled');
+      }
+    });
+  }
+</script>
+
+<style>
+  .side { display: grid; gap: 24px; align-content: start; }
+  .panel { border: 1px solid rgba(255,130,77,.45); border-radius: var(--radius); padding: 30px; background: linear-gradient(180deg, rgba(255,130,77,.07), transparent 60%); }
+  .panel h2 { font-size: 28px; font-weight: 400; letter-spacing: -.02em; margin: 14px 0; }
+  .panel ol { margin: 0 0 18px; padding-left: 20px; list-style: decimal; line-height: 1.9; }
+  .facts { display: grid; gap: 16px; margin: 0; }
+  .facts dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-foreground); }
+  .facts dd { margin: 4px 0 0; }
+  .form { display: grid; gap: 20px; border: 1px solid var(--border); border-radius: 14px; padding: clamp(20px, 3vw, 36px); background: rgba(16,19,24,.6); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .field { display: grid; gap: 8px; }
+  label { font-size: 14px; color: #c9ced5; }
+  /* shadcn Input / Select / Textarea styling, as plain elements */
+  input:not([type=checkbox]), select, textarea { width: 100%; min-height: 44px; border: 1px solid var(--input); border-radius: var(--radius); background: #0e1116; color: var(--foreground);
+    padding: 10px 12px; font: inherit; font-size: 16px; transition: border-color .15s, box-shadow .15s; }
+  textarea { resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px rgba(255,130,77,.25); }
+  input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: var(--destructive); }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; }
+  .consent input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--primary); }
+  .consent a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+  .submit { justify-self: start; border: 0; cursor: pointer; }
+  .submit[disabled] { opacity: .6; cursor: wait; }
+  .status { margin: 0; min-height: 1.5em; font-size: 15px; }
+  .status[data-state=ok] { color: var(--success); }
+  .status[data-state=error] { color: #ff8a8a; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
+</style>

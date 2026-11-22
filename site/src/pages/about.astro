@@ -1,7 +1,91 @@
 ---
+// Mission, vision, promise and values are CONFIRMED in docs/company/COMPANY_OVERVIEW.md (C-03).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Holding from '../components/Holding.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+
+const values = [
+  { title: 'Engineering excellence', body: 'Build properly, document well, test thoroughly and create systems that can evolve.' },
+  { title: 'Innovation with purpose', body: 'Prioritise meaningful problems over technology hype.' },
+  { title: 'Security by design', body: 'Make security an engineering responsibility from the beginning.' },
+  { title: 'Continuous learning', body: 'Stay adaptable as technology evolves.' },
+  { title: 'African innovation, global standards', body: 'Understand African problems while engineering solutions that can compete internationally.' },
+  { title: 'Integrity and trust', body: 'Be honest about capabilities, limitations, results and expectations.' },
+];
 ---
-<BaseLayout title="About | AkiliEngine">
-  <Holding label="About" title="Engineering intelligent and secure technologies." body="AkiliEngine is a deep technology engineering company based in Dar es Salaam, Tanzania. The full About page (mission, vision, values and founder story) is being redesigned." />
+<BaseLayout title="About | AkiliEngine" description="AkiliEngine is a deep technology engineering company based in Dar es Salaam, Tanzania, serving East Africa.">
+  <PageHeader crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]} label="About AkiliEngine" title="Turning intelligence into engineered solutions." intro="AkiliEngine is a deep technology engineering company based in Dar es Salaam, Tanzania. We design, engineer and secure the systems businesses depend on, starting with growing businesses across East Africa." />
+
+  <section class="wrap py-16">
+    <div class="name">
+      <div><p class="mono-label">Akili · Swahili</p><p class="word">Intelligence, wisdom, the mind.</p></div>
+      <span class="plus" aria-hidden="true">+</span>
+      <div><p class="mono-label">Engine</p><p class="word">A system that powers movement and progress.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap py-16">
+    <div class="grid gap-6 lg:grid-cols-3">
+      <article class="card"><p class="mono-label">[ Mission ]</p><p class="statement">To engineer intelligent and secure technologies that solve real-world problems and improve lives.</p></article>
+      <article class="card"><p class="mono-label">[ Vision ]</p><p class="statement">To become a leading global deep technology company, originating from Africa, that builds intelligent and secure solutions transforming businesses, industries and societies.</p><p class="mono-label mt-6">A long-term aspiration, not a claim about today.</p></article>
+      <article class="card promise"><p class="mono-label">[ Our promise ]</p><p class="statement">We build technology you can trust.</p><p class="mt-6 text-muted-foreground">{site.motto}</p></article>
+    </div>
+  </section>
+
+  <section class="wrap py-20">
+    <p class="mono-label">[ Values / 06 ]</p>
+    <h2 class="section-title mt-4 mb-10">What guides the work.</h2>
+    <ol class="values">
+      {values.map((v, i) => <li><span class="mono-label text-primary">{String(i + 1).padStart(2, '0')}</span><h3>{v.title}</h3><p>{v.body}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="wrap py-20">
+    <div class="geo">
+      {site.geoLine.map((g, i) => <div><span class="mono-label">{String(i + 1).padStart(2, '0')}</span><p>{g}.</p></div>)}
+    </div>
+    <p class="mt-6 max-w-[70ch] text-muted-foreground">One operating base, in Dar es Salaam. We serve businesses across East Africa from here and do not have offices in other countries.</p>
+  </section>
+
+  <section class="wrap py-20">
+    <div class="founder">
+      <div class="portrait" aria-hidden="true"><span class="mono-label">Founder photo</span></div>
+      <div>
+        <p class="mono-label">[ From the founder ]</p>
+        <!-- PLACEHOLDER: replace with the founder's own words and name before launch (OPEN_QUESTIONS). -->
+        <blockquote class="quote">[Founder's own words on why AkiliEngine exists: to be written by the founder.]</blockquote>
+        <p class="mono-label mt-6">Founder, AkiliEngine · {site.location}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-28 text-center">
+    <h2 class="section-title mx-auto mb-9 max-w-[16ch]">Let's see what your business should run on.</h2>
+    <a class="bracket bracket-solid" href="/contact">{site.primaryCta.label} ↗</a>
+  </section>
 </BaseLayout>
+
+<style>
+  .name { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 32px; border: 1px solid var(--border); border-radius: 14px; padding: 40px; background: rgba(16,19,24,.6); }
+  .word { margin: 12px 0 0; font-size: clamp(24px, 3vw, 40px); line-height: 1.15; letter-spacing: -.03em; }
+  .plus { font-size: 48px; color: var(--primary); font-weight: 300; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; background: rgba(16,19,24,.6); }
+  .statement { margin: 18px 0 0; font-size: 22px; line-height: 1.4; letter-spacing: -.01em; }
+  .promise { border-color: rgba(255,130,77,.45); background: linear-gradient(180deg, rgba(255,130,77,.08), transparent 70%); }
+  .values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .values li { padding: 30px 26px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(16,19,24,.6); min-height: 200px; }
+  .values h3 { font-size: 21px; font-weight: 500; letter-spacing: -.01em; margin: 18px 0 10px; }
+  .values p { margin: 0; color: var(--muted-foreground); line-height: 1.6; }
+  .geo { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--foreground); }
+  .geo > div { padding: 22px 20px 0 0; }
+  .geo p { margin: 10px 0 0; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -.03em; line-height: 1.1; }
+  .founder { display: grid; grid-template-columns: 320px 1fr; gap: 40px; align-items: center; border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+  .portrait { aspect-ratio: 4/5; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(160deg, #1a1f27, #11151b); border: 1px dashed var(--border); }
+  .quote { margin: 18px 0 0; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.25; letter-spacing: -.02em; }
+  @media (max-width: 1023px) {
+    .name, .founder { grid-template-columns: 1fr; }
+    .plus { display: none; }
+    .values, .geo { grid-template-columns: 1fr; }
+    .portrait { max-width: 260px; }
+  }
+</style>

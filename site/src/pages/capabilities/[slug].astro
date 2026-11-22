@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { divisionPages, type Division } from '../../data/divisions';
+import { process, site } from '../../data/site';
+
+export function getStaticPaths() {
+  return divisionPages.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+const { d } = Astro.props as { d: Division };
+const others = divisionPages.filter((o) => o.slug !== d.slug).sort((a, b) => a.no.localeCompare(b.no));
+---
+<BaseLayout title={`${d.name} | AkiliEngine`} description={d.intro}>
+  <PageHeader crumbs={[{ label: 'Home', href: '/' }, { label: 'Capabilities', href: '/#capabilities' }, { label: d.name }]} label={`${d.no} / ${d.key}`} title={d.tagline} intro={d.intro}>
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <a class="bracket bracket-solid" href="/contact">{site.primaryCta.label} ↗</a>
+      {d.lead && <span class="status-tag">Year-one focus</span>}
+    </div>
+  </PageHeader>
+
+  <section class="wrap py-20">
+    <div class="grid gap-12 lg:grid-cols-[280px_1fr]">
+      <h2 class="mono-label">[ Problems we solve ]</h2>
+      <ul class="problems">
+        {d.problems.map((p, i) => <li><span class="mono-label text-primary">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap py-20">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+      <div><p class="mono-label">[ Services ]</p><h2 class="section-title mt-4">What {d.name} delivers.</h2></div>
+    </div>
+    <div class="svc-grid">
+      {d.services.map((s) => (
+        <article class="svc">
+          <i class="corner corner-tl"></i><i class="corner corner-br"></i>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+          {s.byArrangement && <span class="mono-label mt-auto pt-6">By arrangement</span>}
+        </article>
+      ))}
+    </div>
+    {d.note && <p class="note">{d.note}</p>}
+  </section>
+
+  <section class="wrap py-20">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="panel">
+        <p class="mono-label">[ Deliverables ]</p>
+        <ul class="ticks">{d.deliverables.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="panel">
+        <p class="mono-label">[ Where it applies ]</p>
+        <dl class="mt-6 grid gap-6">{d.useCases.map((u) => <div><dt class="text-lg">{u.title}</dt><dd class="mt-1 text-muted-foreground">{u.body}</dd></div>)}</dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-20">
+    <p class="mono-label">[ How we work ]</p>
+    <ol class="steps">{process.map((s) => <li><span class="mono-label text-primary">{s.no}</span><strong>{s.title}</strong><span class="text-muted-foreground">{s.body}</span></li>)}</ol>
+  </section>
+
+  <section class="wrap border-t border-border py-20">
+    <p class="mono-label">[ Other capabilities ]</p>
+    <div class="mt-6 grid gap-px overflow-hidden rounded-md border border-border sm:grid-cols-2 lg:grid-cols-4">
+      {others.map((o) => <a class="other" href={`/capabilities/${o.slug}`}><span class="mono-label">{o.no} / {o.key}</span><strong>{o.name}</strong><span class="text-muted-foreground">{o.tagline}</span></a>)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .problems { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--foreground); }
+  .problems li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .problems p { margin: 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; letter-spacing: -.01em; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .svc { position: relative; display: flex; flex-direction: column; min-height: 210px; padding: 28px 24px; background: rgba(16,19,24,.6); border: 1px solid var(--border); border-radius: var(--radius); }
+  .svc h3 { font-size: 21px; font-weight: 500; margin: 0 0 10px; letter-spacing: -.01em; }
+  .svc p { margin: 0; color: var(--muted-foreground); line-height: 1.6; font-size: 15px; }
+  .note { margin-top: 20px; max-width: 80ch; font-size: 14px; line-height: 1.7; color: var(--muted-foreground); border-left: 2px solid var(--primary); padding-left: 16px; }
+  .panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; background: rgba(16,19,24,.6); }
+  .ticks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+  .ticks li { display: flex; gap: 12px; font-size: 16px; }
+  .ticks li::before { content: "✓"; color: var(--success); }
+  .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .steps li { display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 15px; }
+  .steps strong { font-weight: 500; font-size: 17px; }
+  .other { display: grid; gap: 8px; padding: 24px; background: var(--background); font-size: 15px; transition: background .2s; }
+  .other strong { font-size: 20px; font-weight: 500; }
+  .other:hover { background: rgba(255,130,77,.05); }
+  @media (max-width: 1023px) { .steps { grid-template-columns: 1fr; } .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .svc-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,19 @@
+---
+// Shared header for inner pages: breadcrumb, mono label, large title, intro.
+interface Props { crumbs: { label: string; href?: string }[]; label: string; title: string; intro?: string }
+const { crumbs, label, title, intro } = Astro.props;
+---
+<header class="wrap pt-20 pb-14">
+  <nav aria-label="Breadcrumb" class="mono-label flex flex-wrap gap-2">
+    {crumbs.map((c, i) => (
+      <span class="flex gap-2">
+        {c.href ? <a class="-my-2 inline-block py-2 hover:text-primary" href={c.href}>{c.label}</a> : <span aria-current="page" class="text-foreground">{c.label}</span>}
+        {i < crumbs.length - 1 && <span aria-hidden="true">/</span>}
+      </span>
+    ))}
+  </nav>
+  <p class="mono-label mt-12">[ {label} ]</p>
+  <h1 class="mt-4 max-w-[18ch] text-[clamp(44px,6vw,88px)] leading-none font-normal tracking-[-.04em]">{title}</h1>
+  {intro && <p class="mt-8 max-w-[58ch] text-[19px] leading-relaxed text-[#c3c9d1]">{intro}</p>}
+  <slot />
+</header>
