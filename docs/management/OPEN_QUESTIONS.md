@@ -35,12 +35,8 @@ Answer inline, then move each answer into the relevant doc as CONFIRMED. Updated
 ## Akili TradeDesk (new, 2026-11-22)
 | # | Question | Blocks |
 |---|---|---|
-| 21 | What exists of TradeDesk today (designs, prototype, code, data model), and which stage is it at (Concept or Build)? | Status chip, stage tracker, any feature claim |
-| 22 | Status label: Product initiative, In development, or Early access? If early access: who can join and what do they get? | Hero, CTA |
-| 23 | What is OSIRIS, and is there an agreement to use it? | Whether it can be named (P-26) |
-| 24 | "Akili AI" (services) vs "Akili Intelligence" (product platform): keep both and explain, or rename one? | Naming on /products and the capability pages |
-| 25 | Is TradeDesk built entirely by AkiliEngine (clear IP) or with partners? | Ownership statements |
-| 26 | Currency for illustrative figures: TZS, USD or both? | Mock visuals |
+| 23b | Which OSIRIS project exactly (repository link), and under which open-source **licence**? | IP claims for Akili Intelligence; SaaS obligations (see P-26 revised) |
+| 24 | "Akili AI" (services) vs "Akili Intelligence" (product platform): keep both and explain, or rename one? *(Not answered 2026-11-22; default: keep both and explain on /products.)* | Naming on /products and the capability pages |
 
 ## Website and other
 | # | Question | Blocks |
@@ -51,4 +47,9 @@ Answer inline, then move each answer into the relevant doc as CONFIRMED. Updated
 ## Answered
 | Item | Answer |
 |---|---|
+| TradeDesk current state (Q21) | MVP in development by the founder (2026-11-22) → stage **Build** |
+| TradeDesk status label (Q22) | **In development** |
+| OSIRIS (Q23) | The open-source intelligence tool used as AkiliEngine's intelligence engine (founder, 2026-11-22) |
+| TradeDesk ownership (Q25) | Built by AkiliEngine (founder answered "by AkiliEngine"; recorded against Q25 because Q24 asked about naming) |
+| Currency for illustrative figures (Q26) | Both TZS and USD |
 | Founder message for About | Provided by the founder 2026-11-22; published verbatim in `site/src/data/founder.ts`. Photo still needed. |

@@ -83,7 +83,9 @@ All built in-house as SVG/HTML in the existing B style, each carrying a visible 
 - All page copy beyond the handover text, and the visual approach
 - The validation link in §6 below
 
-**OPEN (founder must answer before launch):**
+**ANSWERED (founder, 2026-11-22):** MVP in development → stage **Build**; status label **In development**; OSIRIS = the open-source intelligence tool used as the engine; built by AkiliEngine; illustrative figures in **TZS and USD**. Still open: naming overlap (default: keep both, explain on `/products`), OSIRIS licence.
+
+**OPEN (original list):**
 1. **Current state:** what exists today (designs, prototype, code, data model)? Which stage: Concept or Build?
 2. **Status label:** Product initiative, In development, or Early access? If early access, what does it include?
 3. **OSIRIS:** what is it, and is there an agreement to use it? *Recommendation:* don't name OSIRIS (or any source) publicly until there's a written agreement or a working integration. Describe it as "external market, currency, trade and logistics sources (being evaluated)".
