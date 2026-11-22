@@ -1,0 +1,65 @@
+---
+// One small illustrative panel per TradeDesk capability. SAMPLE DATA only.
+import MockFrame from './MockFrame.astro';
+interface Props { kind: 'procurement' | 'inventory' | 'supply' }
+const { kind } = Astro.props;
+---
+{kind === 'procurement' && (
+  <MockFrame title="Procurement · Landed-cost estimate" label="Illustrative · sample data">
+    <dl class="cost">
+      <div><dt>Quoted price (500 × USD 4.20)</dt><dd>USD 2,100</dd></div>
+      <div><dt>Freight & insurance</dt><dd>USD 310</dd></div>
+      <div><dt>Duties & taxes</dt><dd>USD 160</dd></div>
+      <div><dt>Clearing & local logistics</dt><dd>USD 105</dd></div>
+      <div class="total"><dt>Estimated landed cost</dt><dd>USD 2,675<small>≈ TZS 6.96M</small></dd></div>
+    </dl>
+    <p class="note">Estimate · based on configured rates · sample rate 1 USD = 2,600 TZS</p>
+  </MockFrame>
+)}
+{kind === 'inventory' && (
+  <MockFrame title="Inventory · Capital & replenishment" label="Illustrative · sample data">
+    <div class="split">
+      <div><p class="k">In stock</p><p class="v">TZS 410M</p><p class="s">≈ USD 158k</p></div>
+      <div><p class="k">On order</p><p class="v">TZS 182M</p><p class="s">≈ USD 70k</p></div>
+    </div>
+    <ul class="reorder">
+      <li><span>Product 104</span><b class="hot">Reorder now</b></li>
+      <li><span>Product 221</span><b>Review in 5 days</b></li>
+      <li><span>Product 087</span><b class="ok">Sufficient</b></li>
+    </ul>
+  </MockFrame>
+)}
+{kind === 'supply' && (
+  <MockFrame title="Supply chain · Shipment SHP-0012" label="Illustrative · sample data">
+    <ol class="steps">
+      <li class="done"><b>Booked</b><span>PO-0031 · Supplier A</span></li>
+      <li class="done"><b>Departed origin</b><span>Milestone recorded</span></li>
+      <li class="now"><b>In transit</b><span>Possible delay: congestion reported at destination port</span></li>
+      <li><b>Arrival</b><span>Estimate pending</span></li>
+    </ol>
+  </MockFrame>
+)}
+
+<style>
+  .cost { margin: 0; display: grid; gap: 0; font-size: 13.5px; }
+  .cost div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(243,241,236,.06); }
+  .cost dt { color: #aab2bc; } .cost dd { margin: 0; text-align: right; }
+  .cost .total { border-bottom: 0; padding-top: 12px; font-weight: 500; color: var(--foreground); }
+  .cost .total dt { color: var(--foreground); }
+  .cost small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted-foreground); }
+  .note { margin: 10px 0 0; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--accent); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .split > div { background: #131820; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+  .k { margin: 0; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
+  .v { margin: 6px 0 0; font-size: 22px; letter-spacing: -.02em; } .s { margin: 2px 0 0; font-size: 12px; color: var(--muted-foreground); }
+  .reorder { list-style: none; margin: 12px 0 0; padding: 0; font-size: 13.5px; }
+  .reorder li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(243,241,236,.06); }
+  .reorder b { font-weight: 400; color: #aab2bc; } .reorder b.hot { color: var(--primary); } .reorder b.ok { color: var(--success); }
+  .steps { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 1px solid rgba(243,241,236,.15); display: grid; gap: 14px; font-size: 13.5px; }
+  .steps li { position: relative; display: grid; gap: 2px; }
+  .steps li::before { content: ""; position: absolute; left: -24px; top: 4px; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #6b7480; background: #0e1216; }
+  .steps li.done::before { background: #aab2bc; border-color: #aab2bc; }
+  .steps li.now::before { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 8px var(--primary); }
+  .steps b { font-weight: 500; } .steps span { color: var(--muted-foreground); font-size: 12.5px; }
+  .steps li.now span { color: #ffb08f; }
+</style>

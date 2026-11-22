@@ -1,0 +1,38 @@
+---
+// Homepage Engine 2 feature (P-25: after Work, before the Assessment; hero unchanged).
+import StageTracker from './StageTracker.astro';
+import DeskDashboard from '../tradedesk/DeskDashboard.astro';
+import { platform, tradedesk as td } from '../../data/products';
+---
+<section id="products" class="py-28">
+  <div class="wrap">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-10">
+      <div>
+        <p class="mono-label">[ Products · {platform.name} ]</p>
+        <h2 class="section-title mt-4">We also build our own products.</h2>
+      </div>
+      <p class="max-w-[42ch] text-[17px] leading-relaxed text-muted-foreground">{platform.kind}: software that connects a business's own records with external intelligence to support better decisions.</p>
+    </div>
+    <div class="feature">
+      <i class="corner corner-tl"></i><i class="corner corner-br"></i>
+      <div>
+        <p class="mono-label">[ Product 01 ]</p>
+        <h3>Akili TradeDesk</h3>
+        <p class="tagline">{td.tagline}</p>
+        <p class="lead">Procurement, inventory and supply-chain intelligence for importers, wholesalers and distributors: compare suppliers on estimated landed cost, see capital tied up in stock and connect shipment delays to purchasing decisions.</p>
+        <div class="mt-6 flex flex-wrap items-center gap-5"><span class="status-tag">{td.statusLabel}</span><StageTracker current={td.stage} /></div>
+        <div class="mt-8 flex flex-wrap gap-4"><a class="bracket bracket-solid" href="/products/tradedesk">Explore TradeDesk →</a><a class="bracket" href="/contact?interest=tradedesk">Help shape it</a></div>
+      </div>
+      <DeskDashboard compact />
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; padding: clamp(24px, 4vw, 56px); border: 1px solid var(--border); border-radius: 14px;
+    background: radial-gradient(ellipse at 100% 0%, rgba(255,130,77,.11), transparent 55%), rgba(16,19,24,.6); }
+  h3 { font-size: clamp(36px, 4.4vw, 64px); font-weight: 400; letter-spacing: -.04em; line-height: 1; margin: 14px 0 0; }
+  .tagline { margin: 12px 0 0; font-size: 21px; letter-spacing: -.02em; color: var(--primary); }
+  .lead { margin: 16px 0 0; max-width: 50ch; font-size: 17px; line-height: 1.65; color: #c3c9d1; }
+  @media (max-width: 1023px) { .feature { grid-template-columns: 1fr; gap: 36px; } }
+</style>

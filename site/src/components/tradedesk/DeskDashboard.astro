@@ -1,0 +1,94 @@
+---
+// Illustrative "decision desk". All names and figures are SAMPLE DATA (sample rate 1 USD = 2,600 TZS).
+// The comparison deliberately shows the lowest quote losing on estimated landed cost: the product's core idea.
+import MockFrame from './MockFrame.astro';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const quotes = [
+  { s: 'Supplier A', quote: '4.20', landed: '5.35', tzs: '13,910', best: true },
+  { s: 'Supplier B', quote: '3.95', landed: '5.62', tzs: '14,610', best: false },
+  { s: 'Supplier C', quote: '4.40', landed: '5.41', tzs: '14,070', best: false },
+];
+const stock = [
+  { p: 'Product 104', days: 9, w: 'w1' },
+  { p: 'Product 221', days: 14, w: 'w2' },
+  { p: 'Product 087', days: 31, w: 'w3' },
+];
+---
+<MockFrame title="Akili TradeDesk · Decision desk">
+  <div class={`grid ${compact ? 'compact' : ''}`}>
+    <section class="card wide">
+      <header><span>Quotation comparison · Product 104 · 500 units</span><em>Estimate</em></header>
+      <table>
+        <thead><tr><th>Supplier</th><th>Quoted / unit</th><th>Est. landed / unit</th><th class="hide-sm">TZS / unit</th></tr></thead>
+        <tbody>
+          {quotes.map((q) => (
+            <tr class={q.best ? 'best' : ''}><td>{q.s}{q.best && <b>Best total value</b>}</td><td>USD {q.quote}</td><td>USD {q.landed}</td><td class="hide-sm">{q.tzs}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="why">Lowest quote ≠ lowest cost: Supplier B's freight and duties raise its estimated landed cost.</p>
+    </section>
+
+    {!compact && (
+      <section class="card">
+        <header><span>Stock cover</span><em>Estimate</em></header>
+        <ul class="bars">
+          {stock.map((x) => <li><span>{x.p}</span><i class={`${x.w} ${x.days < 12 ? 'warn' : ''}`}></i><b>{x.days} days</b></li>)}
+        </ul>
+      </section>
+    )}
+
+    {!compact && (
+      <section class="card">
+        <header><span>Capital in incoming purchases</span><em>Fact</em></header>
+        <p class="big">TZS 182M</p>
+        <p class="sub">≈ USD 70,000 · 4 open purchase orders</p>
+      </section>
+    )}
+
+    <section class="card wide">
+      <header><span>Shipments</span><em>External signal</em></header>
+      <ol class="ship">
+        <li class="done">Booked</li><li class="done">Departed</li><li class="now">In transit</li><li>Arrived</li><li>Cleared</li>
+      </ol>
+      <p class="alert">SHP-0012 · Port congestion reported at destination: possible delay. Product 104 cover may fall below 7 days.</p>
+    </section>
+  </div>
+</MockFrame>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; font-size: 13px; }
+  .grid.compact { grid-template-columns: 1fr; }
+  .card { background: #131820; border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .wide { grid-column: 1 / -1; }
+  .grid:not(.compact) .card.wide:first-child { grid-column: 1; grid-row: span 2; }
+  header { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
+  header em { font-style: normal; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 400; color: var(--muted-foreground); font-size: 11px; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 4px; border-bottom: 1px solid rgba(243,241,236,.05); }
+  td b { display: inline-block; margin-left: 8px; font-weight: 400; font-size: 10px; padding: 2px 6px; border-radius: 3px; background: rgba(255,130,77,.16); color: #ffb08f; }
+  tr.best td { color: var(--foreground); }
+  .why { margin: 10px 0 0; color: #c3c9d1; font-size: 12.5px; line-height: 1.5; }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .bars li { display: grid; grid-template-columns: 90px 1fr 56px; align-items: center; gap: 8px; }
+  .bars i.w1 { --w: 18%; } .bars i.w2 { --w: 30%; } .bars i.w3 { --w: 64%; }
+  .bars i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #aab2bc var(--w), rgba(243,241,236,.08) var(--w)); }
+  .bars i.warn { background: linear-gradient(90deg, var(--primary) var(--w), rgba(243,241,236,.08) var(--w)); }
+  .bars b { font-weight: 400; text-align: right; }
+  .big { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--muted-foreground); font-size: 12px; }
+  .ship { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+  .ship::before { content: ""; position: absolute; left: 6px; right: 6px; top: 5px; height: 1px; background: rgba(243,241,236,.15); }
+  .ship li { position: relative; padding-top: 18px; font-size: 11px; color: #6b7480; }
+  .ship li::before { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #6b7480; background: #131820; }
+  .ship li.done { color: #aab2bc; } .ship li.done::before { background: #aab2bc; border-color: #aab2bc; }
+  .ship li.now { color: var(--primary); } .ship li.now::before { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 8px var(--primary); }
+  .alert { margin: 12px 0 0; padding: 8px 10px; border-left: 2px solid var(--primary); background: rgba(255,130,77,.07); color: #e6d9d2; font-size: 12.5px; line-height: 1.45; }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .grid:not(.compact) .card.wide:first-child { grid-column: 1; grid-row: auto; }
+    .hide-sm { display: none; }
+  }
+</style>

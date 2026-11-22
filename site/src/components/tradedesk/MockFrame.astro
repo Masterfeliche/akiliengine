@@ -1,0 +1,20 @@
+---
+// Window frame for every illustrative TradeDesk interface. The label is mandatory (handover §9–10):
+// an illustrative screen must never be mistaken for a live product.
+interface Props { title: string; label?: string }
+const { title, label = 'Illustrative interface · sample data · not a live product' } = Astro.props;
+---
+<figure class="frame">
+  <div class="bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="t">{title}</span></div>
+  <div class="content" aria-hidden="true"><slot /></div>
+  <figcaption class="cap">{label}</figcaption>
+</figure>
+
+<style>
+  .frame { margin: 0; border: 1px solid rgba(243,241,236,.14); border-radius: 12px; overflow: hidden; background: #0e1216; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+  .bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #14191f; border-bottom: 1px solid var(--border); }
+  .dots { display: flex; gap: 6px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: #3a424c; }
+  .t { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); }
+  .content { padding: clamp(12px, 2vw, 20px); }
+  .cap { padding: 8px 14px; border-top: 1px dashed var(--border); font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #ffb08f; }
+</style>

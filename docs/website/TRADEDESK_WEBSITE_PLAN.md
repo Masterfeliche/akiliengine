@@ -1,6 +1,6 @@
 # Akili TradeDesk on the Website: Plan
 
-**Status: PROPOSED** (2026-11-22). Nothing is implemented until the founder approves.
+**Status: IMPLEMENTED 2026-11-22** (P-24, P-25, P-26, P-27 confirmed). Evidence: `docs/website/evidence/tradedesk/`.
 **Source:** founder's *Akili TradeDesk Product Handover* (received 2026-11-22). Founder statements are **CONFIRMED**; everything Claude adds is **PROPOSED**; unknown facts are **OPEN**.
 
 ---
@@ -112,3 +112,25 @@ TradeDesk targets **importers, wholesalers and distributors**, which overlaps di
 7. **Docs:** decision log, open questions, handover. One commit per step group.
 
 Estimated effort: one working session for 1–6 once the open questions (especially #1–#3) are answered. Placeholders can be used for #4–#6.
+
+---
+
+## 8. Implementation record (2026-11-22)
+
+- **Content:** `site/src/data/products.ts` is the single source for the homepage feature, `/products` and `/products/tradedesk`.
+- **Visuals:** `site/src/components/tradedesk/` holds MockFrame, DeskDashboard, SourcesDiagram, CapabilityMock, EngineDiagram and AdvisorMock. Every interface carries a visible "Illustrative / sample data" caption, and the Advisor is labelled "Product vision · not yet available". Sample figures are internally consistent: USD 2,675 landed = USD 5.35/unit; all TZS figures use the sample rate 1 USD = 2,600 TZS.
+- **Pages:**
+  - `/products`: hierarchy, and the Akili AI vs Akili Intelligence distinction.
+  - `/products/tradedesk`: hero, philosophy, problem/solution, 3 capabilities, engine, advisor vision, segments, vs ERP, trust rules, benefits, CTA.
+- **Navigation and contact:**
+  - Nav: Capabilities · Products · Work · About · Insights.
+  - Homepage `ProductFeature` after Work.
+  - Contact: "Import & trading" industry, a TradeDesk interest option, and `?interest=tradedesk` prefill.
+- **CTA wording:** "Help shape TradeDesk", consistent with P-27, rather than "request a demo" (the MVP isn't demo-ready, as far as we know).
+- **Discovery guide:** import module I1–I4 and hypotheses W7–W8 added; at least 5 interviewees must import directly.
+- **Verified:**
+  - Build passes (17 pages); 54 internal links and anchors resolve; one `<h1>` and the CSP on every page.
+  - No inline `style` attributes; all 7 mock frames carry their label; OSIRIS appears nowhere.
+  - At 375px: no overflow, no CSP violations, no tap targets under 24px.
+  - The contact prefill works.
+- **Not tested:** real devices, Lighthouse, and enquiry delivery (P-23 pending).

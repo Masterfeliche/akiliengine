@@ -6,8 +6,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { divisions, site } from '../data/site';
 
-const industries = ['Wholesale & distribution', 'Garages & service centres', 'Retail & commerce', 'Logistics & transport', 'Healthcare', 'Education', 'Hospitality', 'Financial services', 'Manufacturing', 'Other'];
-const interests = ['Business Systems & Security Assessment', ...divisions.map((d) => d.name), 'Not sure yet'];
+const industries = ['Import & trading', 'Wholesale & distribution', 'Garages & service centres', 'Retail & commerce', 'Logistics & transport', 'Healthcare', 'Education', 'Hospitality', 'Financial services', 'Manufacturing', 'Other'];
+const interests = ['Business Systems & Security Assessment', ...divisions.map((d) => d.name), 'Akili TradeDesk: help shape it / demo', 'Not sure yet'];
 // TODO(founder): add TZS bands (P-11) once price ranges are decided; USD bands carried over from release 1.0.0.
 const budgets = ['Under USD 1,000', 'USD 1,000–5,000', 'USD 5,000–15,000', 'USD 15,000+', 'To be discussed'];
 const timelines = ['As soon as possible', 'Within 1–3 months', 'Within 3–6 months', 'Just exploring'];
@@ -44,7 +44,7 @@ const timelines = ['As soon as possible', 'Within 1–3 months', 'Within 3–6 m
       </div>
       <div class="row">
         <div class="field"><label for="industry">Industry</label><select id="industry" name="industry"><option value="">Select…</option>{industries.map((o) => <option>{o}</option>)}</select></div>
-        <div class="field"><label for="interest">What do you need? *</label><select id="interest" name="interest" required><option value="">Select…</option>{interests.map((o) => <option>{o}</option>)}</select></div>
+        <div class="field"><label for="interest">What do you need? *</label><select id="interest" name="interest" required><option value="">Select…</option>{interests.map((o) => <option data-key={o.startsWith('Akili TradeDesk') ? 'tradedesk' : undefined}>{o}</option>)}</select></div>
       </div>
       <div class="row">
         <div class="field"><label for="budget">Indicative budget</label><select id="budget" name="budget"><option value="">Prefer not to say</option>{budgets.map((o) => <option>{o}</option>)}</select></div>
@@ -61,6 +61,12 @@ const timelines = ['As soon as possible', 'Within 1–3 months', 'Within 3–6 m
 </BaseLayout>
 
 <script>
+  // Pre-select the interest when arriving from a product CTA, e.g. /contact?interest=tradedesk
+  const wanted = new URLSearchParams(location.search).get('interest');
+  if (wanted) {
+    const opt = document.querySelector<HTMLOptionElement>(`#interest option[data-key="${CSS.escape(wanted)}"]`);
+    if (opt) opt.selected = true;
+  }
   const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
   const status = document.getElementById('form-status');
   if (form && status) {

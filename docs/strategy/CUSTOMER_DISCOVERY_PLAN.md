@@ -24,6 +24,8 @@ Both segments are **research hypotheses, not market commitments.** The output is
 | W4 | Owners lack timely reports (margin by product, top customers, cash position) | Owners are satisfied with current visibility |
 | W5 | Staff-related leakage (unrecorded sales, discounts, stock movements) is a concern | Owners don't raise it, even when asked about control |
 | W6 | Fiscal-receipt (EFD/VFD) obligations create friction with their sales system *(ASSUMPTION about the regulation; verify before relying on it)* | No friction reported |
+| W7 | *(TradeDesk, P-27)* Importers choose suppliers mainly on quoted unit price because the total landed cost is hard to estimate before buying | Most already estimate landed cost reliably, or price differences are trivial |
+| W8 | *(TradeDesk, P-27)* Shipment delays regularly cause stock-outs or cash strain, and are found out too late to adjust purchasing | Delays are rare, or already well anticipated |
 
 ### Automotive garages & service centres
 | ID | Hypothesis | Disproved if… |
@@ -44,7 +46,7 @@ Both segments are **research hypotheses, not market commitments.** The output is
 - **Secondary (same visit if possible):** the person who does the work: store keeper, cashier/accountant, service advisor or workshop manager. Their account often differs from the owner's.
 
 ### Wholesale & distribution: inclusion
-- Independent wholesaler or distributor (not a national chain or multinational subsidiary)
+- Independent wholesaler, distributor **or importer** (not a national chain or multinational subsidiary). Aim for **at least 5 that import directly** (P-27)
 - Sells mainly to retailers or other businesses
 - Roughly 3–50 staff
 - Holds physical stock
@@ -130,6 +132,14 @@ Rules for the interviewer:
     - Wholesale: stock differences; customers who owe money; matching mobile-money/bank/cash; knowing your profit; staff errors or leakage; fiscal receipts.
     - Garage: estimates and customer approvals; parts not billed; late payers, fleets and insurance; knowing which jobs make money; service reminders.
 14. "Of everything we discussed, which ONE problem would you fix first if you could?" *(Key question.)*
+
+### D2. Import module (only if the business imports; TradeDesk validation, P-27, ~5 min)
+- **I1.** "Take the last order you imported. How did you choose the supplier? What did you compare?" *(W7)*
+- **I2.** "Before you ordered, did you know what the goods would cost once in your store, including freight, duties, clearing and transport? How did you work it out, and how close was it?" *(W7)*
+- **I3.** "When did a shipment last arrive late? What happened to your stock, your customers and your cash?" *(W8)*
+- **I4.** "How much money is tied up in goods on the way or on the shelf right now? How do you know?" *(working capital)*
+
+Do **not** describe or demo TradeDesk during the interview. Record answers in the per-interview template under "Hypotheses: W7/W8".
 
 ### E. Current solutions and spending (7 min)
 15. What have you tried to fix it? (software, an extra staff member, a consultant, Excel template)

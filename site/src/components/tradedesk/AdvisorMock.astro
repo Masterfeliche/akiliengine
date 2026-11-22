@@ -1,0 +1,34 @@
+---
+// AI Business Advisor: PRODUCT VISION, not an available feature (handover §6).
+// The sample answer demonstrates the trust rules: sources, fact vs estimate, missing information, no invented figures.
+import MockFrame from './MockFrame.astro';
+---
+<MockFrame title="Akili TradeDesk · Business Advisor" label="Product vision · illustrative · sample data · not yet available">
+  <div class="chat">
+    <p class="q">Which products are at risk of running out of stock in the next two weeks?</p>
+    <div class="a">
+      <p>Two products are at risk, based on your sales over the last 90 days and current stock:</p>
+      <ul>
+        <li><b>Product 104</b>: about 9 days of cover. <span class="tag est">Estimate</span><br />Its incoming shipment SHP-0012 may be delayed by port congestion. <span class="tag ext">External signal</span></li>
+        <li><b>Product 221</b>: about 14 days of cover. <span class="tag est">Estimate</span></li>
+      </ul>
+      <p class="missing">Missing information: no sales recorded for Product 221 at your second depot this month. If that's incomplete, its cover may be lower.</p>
+      <p class="src">Sources: stock records · sales records · purchase orders · shipment SHP-0012 · logistics feed</p>
+      <p class="next">Suggested next step: compare current quotations for Product 104 on estimated landed cost.</p>
+    </div>
+  </div>
+</MockFrame>
+
+<style>
+  .chat { display: grid; gap: 14px; font-size: 14px; line-height: 1.55; }
+  .q { justify-self: end; max-width: 80%; margin: 0; padding: 10px 14px; border-radius: 12px 12px 2px 12px; background: #1d232c; }
+  .a { max-width: 92%; padding: 14px 16px; border-radius: 12px 12px 12px 2px; border: 1px solid var(--border); background: #131820; }
+  .a p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 8px; }
+  .tag { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 3px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
+  .est { background: rgba(67,141,255,.16); color: #9cc2ff; }
+  .ext { background: rgba(255,130,77,.14); color: #ffb08f; }
+  .missing { padding: 8px 10px; border-left: 2px solid var(--accent); background: rgba(67,141,255,.07); color: #cfdcf2; }
+  .src { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--muted-foreground); }
+  .next { margin-bottom: 0 !important; color: var(--foreground); }
+</style>

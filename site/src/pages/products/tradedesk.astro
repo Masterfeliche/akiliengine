@@ -1,0 +1,192 @@
+---
+// Akili TradeDesk landing page (plan: docs/website/TRADEDESK_WEBSITE_PLAN.md §3). Status: In development.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StageTracker from '../../components/home/StageTracker.astro';
+import DeskDashboard from '../../components/tradedesk/DeskDashboard.astro';
+import SourcesDiagram from '../../components/tradedesk/SourcesDiagram.astro';
+import CapabilityMock from '../../components/tradedesk/CapabilityMock.astro';
+import EngineDiagram from '../../components/tradedesk/EngineDiagram.astro';
+import AdvisorMock from '../../components/tradedesk/AdvisorMock.astro';
+import { platform, tradedesk as td } from '../../data/products';
+const cta = { label: 'Help shape TradeDesk', href: '/contact?interest=tradedesk' };
+---
+<BaseLayout title="Akili TradeDesk | Procurement, inventory & supply-chain intelligence" description={td.proposition}>
+  <!-- 1 · Hero -->
+  <section class="wrap hero">
+    <div>
+      <nav aria-label="Breadcrumb" class="mono-label flex flex-wrap gap-2">
+        <a class="-my-2 inline-block py-2 hover:text-primary" href="/">Home</a><span aria-hidden="true">/</span>
+        <a class="-my-2 inline-block py-2 hover:text-primary" href="/products">{platform.name}</a><span aria-hidden="true">/</span>
+        <span class="text-foreground" aria-current="page">TradeDesk</span>
+      </nav>
+      <p class="mono-label mt-12">[ {platform.name} · Product 01 ]</p>
+      <h1>Akili <span class="text-primary">TradeDesk</span></h1>
+      <p class="tag">{td.tagline}</p>
+      <p class="lead">{td.proposition}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-5"><span class="status-tag">{td.statusLabel}</span><StageTracker current={td.stage} /></div>
+      <div class="mt-8 flex flex-wrap gap-4"><a class="bracket bracket-solid" href={cta.href}>{cta.label} ↗</a><a class="bracket" href="#capabilities">See capabilities</a></div>
+    </div>
+    <DeskDashboard />
+  </section>
+
+  <!-- Philosophy -->
+  <section class="wrap py-16"><p class="philosophy">“{td.philosophy}”</p></section>
+
+  <!-- 2 · Problem / 3 · Solution -->
+  <section class="wrap py-20">
+    <div class="duo">
+      <div>
+        <p class="mono-label">[ The problem ]</p>
+        <h2 class="section-title mt-4">The information exists. It just isn't connected.</h2>
+        <p class="body mt-6">An importer in Dar es Salaam might track inventory in spreadsheets, negotiate on WhatsApp, receive quotations by email, follow shipments on freight portals, check exchange rates separately and calculate import costs by hand. Each tool holds something useful, but management never sees one connected picture. That leaves real uncertainty about suppliers, landed costs, stock levels, working capital and delays.</p>
+        <div class="mt-8"><SourcesDiagram mode="fragmented" /></div>
+      </div>
+      <div>
+        <p class="mono-label">[ The solution ]</p>
+        <h2 class="section-title mt-4">One connected view, with the external context.</h2>
+        <p class="body mt-6">TradeDesk connects a business's own purchasing, stock and shipment records with relevant external intelligence, so the questions that matter can be answered in one place:</p>
+        <ul class="qs mt-6">{td.questions.map((q) => <li>{q}</li>)}</ul>
+        <div class="mt-8"><SourcesDiagram mode="connected" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Capabilities -->
+  <section id="capabilities" class="wrap py-20">
+    <p class="mono-label">[ Capabilities / 03 ]</p>
+    <h2 class="section-title mt-4 mb-14">Three capabilities. One intelligence layer.</h2>
+    <div class="caps">
+      {td.capabilities.map((c) => (
+        <article class="cap">
+          <div>
+            <p class="mono-label"><span class="text-primary">{c.no}</span> / Capability</p>
+            <h3>{c.name}</h3>
+            <p class="value">{c.value}</p>
+            <p class="body">{c.body}</p>
+            <ul class="scope">{c.scope.map((s) => <li>{s}</li>)}</ul>
+            {c.caveat && <p class="caveat">{c.caveat}</p>}
+          </div>
+          <CapabilityMock kind={c.key as 'procurement' | 'inventory' | 'supply'} />
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 5 · Intelligence engine -->
+  <section class="wrap py-20">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-8">
+      <div><p class="mono-label">[ The difference ]</p><h2 class="section-title mt-4">The intelligence connecting them.</h2></div>
+      <p class="max-w-[44ch] text-[17px] leading-relaxed text-muted-foreground">TradeDesk isn't three separate modules. The Akili Intelligence Engine validates and combines internal records with external information, finds the relationships between them and turns them into insights.</p>
+    </div>
+    <EngineDiagram />
+  </section>
+
+  <!-- 6 · AI Business Advisor -->
+  <section class="wrap py-20">
+    <div class="duo items-center">
+      <div>
+        <p class="mono-label">[ Product vision ]</p>
+        <h2 class="section-title mt-4">Ask your business a question.</h2>
+        <p class="body mt-6">The long-term vision is an AI Business Advisor that answers management's questions in plain language, grounded only in the business's own records and validated external information.</p>
+        <ul class="qs mt-6">{td.advisorQuestions.map((q) => <li>{q}</li>)}</ul>
+        <p class="caveat mt-6">The Business Advisor is part of the product vision and is not yet available. It must separate facts from estimates, show its sources, flag missing information and never invent prices, locations, rates or figures.</p>
+      </div>
+      <AdvisorMock />
+    </div>
+  </section>
+
+  <!-- 7 · Who it's for -->
+  <section class="wrap py-20">
+    <p class="mono-label">[ Who it's for ]</p>
+    <h2 class="section-title mt-4 mb-10">Built first for businesses that buy, hold and move stock.</h2>
+    <div class="segs">
+      {td.segments.map((s) => <article class={`seg ${s.primary ? 'primary' : ''}`}><span class="mono-label">{s.primary ? 'Initial focus' : 'Later'}</span><h3>{s.name}</h3><p>{s.body}</p></article>)}
+    </div>
+    <p class="mono-label mt-6">Starting in Tanzania · East Africa next</p>
+  </section>
+
+  <!-- 8 · vs traditional software -->
+  <section class="wrap py-20">
+    <p class="mono-label">[ Not another ERP ]</p>
+    <h2 class="section-title mt-4 mb-4">Your systems record what happened. TradeDesk helps decide what to do.</h2>
+    <p class="body mb-10">TradeDesk isn't meant to replace your POS, accounting, inventory or ERP software. It connects the information they hold with external intelligence, so management can see the implications.</p>
+    <div class="cmp" role="table" aria-label="Traditional software compared with TradeDesk">
+      <div class="row head" role="row"><span role="columnheader"></span><span role="columnheader">Traditional system</span><span role="columnheader">Akili TradeDesk</span></div>
+      {td.comparison.map((c) => <div class="row" role="row"><span role="rowheader" class="mono-label">{c.area}</span><span role="cell">{c.traditional}</span><span role="cell" class="td">{c.tradedesk}</span></div>)}
+    </div>
+  </section>
+
+  <!-- 9 · Data, trust & security -->
+  <section class="wrap py-20">
+    <div class="duo">
+      <div><p class="mono-label">[ Data, trust & security ]</p><h2 class="section-title mt-4">Recommendations you can check.</h2><p class="body mt-6">Decision intelligence is only useful if it is honest about what it knows. These rules are built into the product's design.</p></div>
+      <div class="console">
+        <div class="mono-label flex justify-between border-b border-border px-4 py-3"><span>tradedesk.principles</span><span>design rules</span></div>
+        <ul>{td.trust.map((t) => <li><span class="ok">✓</span>{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · Benefits -->
+  <section class="wrap py-20">
+    <div class="benefits">{td.benefits.map((b, i) => <article><span class="mono-label text-primary">{String(i + 1).padStart(2, '0')}</span><h3>{b.title}</h3><p>{b.body}</p></article>)}</div>
+    <p class="mono-label mt-6">No guaranteed savings: TradeDesk supports decisions; it doesn't make or guarantee them.</p>
+  </section>
+
+  <!-- 11 · CTA -->
+  <section class="wrap py-28">
+    <div class="final">
+      <i class="corner corner-tl"></i><i class="corner corner-br"></i>
+      <span class="status-tag">{td.statusLabel}</span>
+      <h2 class="section-title mx-auto mt-6 max-w-[20ch]">Import, wholesale or distribute in Tanzania? Help shape TradeDesk.</h2>
+      <p class="mx-auto mt-6 max-w-[58ch] text-[17px] leading-relaxed text-muted-foreground">{td.statusNote} We're speaking with importers, wholesalers and distributors about how they make purchasing decisions today.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4"><a class="bracket bracket-solid" href={cta.href}>{cta.label} ↗</a><a class="bracket" href="/products">About {platform.name}</a></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; padding-block: 64px 40px; }
+  h1 { font-size: clamp(48px, 6.4vw, 96px); font-weight: 400; line-height: .98; letter-spacing: -.045em; margin: 16px 0 0; }
+  .tag { margin: 14px 0 0; font-size: clamp(20px, 2vw, 26px); letter-spacing: -.02em; color: #e7e4dd; }
+  .lead { margin: 20px 0 0; max-width: 46ch; font-size: 18px; line-height: 1.65; color: #c3c9d1; }
+  .philosophy { margin: 0 auto; max-width: 30ch; text-align: center; font-size: clamp(26px, 3.4vw, 46px); line-height: 1.15; letter-spacing: -.03em; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .body { margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.7; color: #c3c9d1; }
+  .qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .qs li { display: flex; gap: 12px; font-size: 17px; } .qs li::before { content: "?"; font-family: var(--font-mono); color: var(--primary); }
+  .caps { display: grid; gap: 22px; }
+  .cap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: clamp(24px, 3.5vw, 44px); border: 1px solid var(--border); border-radius: 14px; background: rgba(16,19,24,.6); }
+  .cap:nth-child(even) > div:first-child { order: 2; }
+  .cap h3 { font-size: clamp(26px, 2.8vw, 38px); font-weight: 400; letter-spacing: -.03em; margin: 12px 0 0; }
+  .value { margin: 10px 0 16px; font-size: 19px; color: var(--foreground); }
+  .scope { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; font-size: 15px; color: #c3c9d1; }
+  .scope li { display: flex; gap: 10px; } .scope li::before { content: "—"; color: var(--primary); }
+  .caveat { margin: 16px 0 0; padding-left: 14px; border-left: 2px solid var(--accent); font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
+  .segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .seg { border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; background: rgba(16,19,24,.6); }
+  .seg.primary { border-color: rgba(255,130,77,.45); }
+  .seg h3 { font-size: 24px; font-weight: 400; letter-spacing: -.02em; margin: 14px 0 8px; } .seg p { margin: 0; color: var(--muted-foreground); line-height: 1.6; }
+  .cmp { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .row { display: grid; grid-template-columns: 160px 1fr 1fr; gap: 20px; padding: 18px 22px; border-bottom: 1px solid var(--border); font-size: 17px; }
+  .row:last-child { border-bottom: 0; } .row.head { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); background: #0f1318; }
+  .row .td { color: var(--foreground); } .row:not(.head) span:nth-child(2) { color: var(--muted-foreground); }
+  .console { border: 1px solid var(--border); border-radius: var(--radius); background: #0e1116; overflow: hidden; }
+  .console ul { list-style: none; margin: 0; padding: 8px 0; }
+  .console li { display: flex; gap: 14px; padding: 13px 18px; font-size: 16px; border-bottom: 1px dashed rgba(243,241,236,.06); }
+  .ok { color: var(--success); }
+  .benefits { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--foreground); }
+  .benefits article { padding: 22px 24px 0 0; } .benefits h3 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 400; letter-spacing: -.02em; margin: 12px 0 8px; } .benefits p { margin: 0; color: var(--muted-foreground); line-height: 1.6; }
+  .final { position: relative; text-align: center; border: 1px solid rgba(255,130,77,.4); border-radius: 14px; padding: clamp(36px, 6vw, 80px) 24px; background: radial-gradient(ellipse at 50% 0%, rgba(255,130,77,.12), transparent 60%); }
+  @media (max-width: 1023px) {
+    .hero, .duo, .cap { grid-template-columns: 1fr; gap: 36px; }
+    .cap:nth-child(even) > div:first-child { order: 0; }
+    .segs { grid-template-columns: 1fr 1fr; }
+    .benefits { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; gap: 6px; }
+    .row.head { display: none; }
+    .row span:nth-child(2)::before { content: "Traditional: "; color: var(--muted-foreground); }
+    .row span:nth-child(3)::before { content: "TradeDesk: "; color: var(--primary); }
+  }
+  @media (max-width: 560px) { .segs { grid-template-columns: 1fr; } }
+</style>

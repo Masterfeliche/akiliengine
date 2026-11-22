@@ -1,0 +1,35 @@
+---
+// How the Akili Intelligence Engine combines internal and external information (handover §5).
+import { tradedesk } from '../../data/products';
+---
+<div class="engine" aria-label="Diagram: internal business information and external intelligence flow into the Akili Intelligence Engine, which validates, combines, analyses and explains, producing business insights.">
+  <div class="col">
+    <p class="mono-label">Internal business information</p>
+    <ul>{tradedesk.internalSources.map((s) => <li>{s}</li>)}</ul>
+  </div>
+  <div class="core">
+    <i class="corner corner-tl"></i><i class="corner corner-tr"></i><i class="corner corner-bl"></i><i class="corner corner-br"></i>
+    <p class="mono-label">Akili Intelligence Engine</p>
+    <ol>{tradedesk.engineSteps.map((s, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{s}</li>)}</ol>
+    <p class="out">→ Insights with sources, confidence and recommended next steps</p>
+  </div>
+  <div class="col right">
+    <p class="mono-label">External intelligence</p>
+    <ul>{tradedesk.externalSources.map((s) => <li>{s}</li>)}</ul>
+  </div>
+</div>
+
+<style>
+  .engine { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 18px; align-items: center; }
+  .col { border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; background: rgba(16,19,24,.6); }
+  ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 15px; }
+  li { display: flex; gap: 10px; align-items: baseline; }
+  .col li::before { content: "→"; color: var(--primary); font-size: 13px; }
+  .right li::before { color: var(--accent); }
+  .core { position: relative; border: 1px solid rgba(255,130,77,.5); border-radius: 12px; padding: 30px 26px; background: radial-gradient(ellipse at 50% 0%, rgba(255,130,77,.14), transparent 60%), #0f1318; }
+  .core ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+  .core ol li { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.02em; }
+  .core ol span { font-family: var(--font-mono); font-size: 12px; color: var(--primary); letter-spacing: .1em; padding-right: 4px; }
+  .out { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--border); color: #c3c9d1; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 1023px) { .engine { grid-template-columns: 1fr; } }
+</style>

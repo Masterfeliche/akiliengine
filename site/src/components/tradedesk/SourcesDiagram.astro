@@ -1,0 +1,35 @@
+---
+// Problem → solution diagram. "fragmented": six disconnected tools around an unanswered question.
+// "connected": the same sources joined through TradeDesk.
+import { tradedesk } from '../../data/products';
+interface Props { mode: 'fragmented' | 'connected' }
+const { mode } = Astro.props;
+---
+<div class={`diagram ${mode}`} aria-hidden="true">
+  <svg viewBox="0 0 600 400" preserveAspectRatio="none" class="lines">
+    {[[90, 70], [300, 40], [510, 70], [510, 330], [300, 360], [90, 330]].map(([x, y]) => <line x1={x} y1={y} x2="300" y2="200" />)}
+  </svg>
+  <div class="core">{mode === 'connected' ? <span><b>TradeDesk</b><small>One connected view</small></span> : <span><b>?</b><small>What should we buy, from whom, and when?</small></span>}</div>
+  {tradedesk.fragments.map((f, i) => <div class={`node n${i}`}><strong>{f.label}</strong><small>{f.detail}</small></div>)}
+</div>
+
+<style>
+  .diagram { position: relative; aspect-ratio: 3/2; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    background-image: linear-gradient(rgba(243,241,236,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(243,241,236,.04) 1px, transparent 1px); background-size: 40px 40px; background-color: #0f1318; }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lines line { stroke-width: 1.2; }
+  .fragmented .lines line { stroke: rgba(243,241,236,.18); stroke-dasharray: 3 9; }
+  .connected .lines line { stroke: var(--primary); stroke-opacity: .7; }
+  .core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 34%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center; padding: 14px; }
+  .fragmented .core { border: 1px dashed rgba(243,241,236,.3); }
+  .connected .core { border: 1px solid var(--primary); background: radial-gradient(circle, rgba(255,130,77,.22), transparent 70%); }
+  .core b { display: block; font-weight: 500; font-size: clamp(16px, 2vw, 22px); }
+  .fragmented .core b { font-size: clamp(28px, 4vw, 44px); color: var(--muted-foreground); font-weight: 300; }
+  .core small { display: block; margin-top: 4px; font-size: clamp(10px, 1.1vw, 13px); color: var(--muted-foreground); line-height: 1.35; }
+  .node { position: absolute; transform: translate(-50%, -50%); min-width: 22%; padding: 8px 10px; border-radius: 6px; background: #151a21; border: 1px solid var(--border); text-align: center; }
+  .connected .node { border-color: rgba(255,130,77,.35); }
+  .node strong { display: block; font-weight: 500; font-size: clamp(11px, 1.3vw, 14px); }
+  .node small { display: block; font-family: var(--font-mono); font-size: clamp(8.5px, .9vw, 10.5px); letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); margin-top: 2px; }
+  .n0 { left: 15%; top: 17.5%; } .n1 { left: 50%; top: 10%; } .n2 { left: 85%; top: 17.5%; }
+  .n3 { left: 85%; top: 82.5%; } .n4 { left: 50%; top: 90%; } .n5 { left: 15%; top: 82.5%; }
+</style>
