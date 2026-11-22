@@ -3,7 +3,7 @@
 Updated 2026-11-22 (v3, after approval of P-01 to P-18). Owner: **F** = founder, **C** = Claude.
 
 ## Now: redesign (C-12)
-0a. **F:** Choose a homepage direction (A/B/C/D, or a blend) in `design/mockups/` (recommendation: P-19).
+0a. ~~Choose a homepage direction~~ **COMPLETED 2026-11-22:** B · Mission Control + stacked work showcase (`design/mockups/b-mission-control-v2.html`).
 0b. **F:** Approve the Astro + shadcn implementation approach (P-20).
 0c. **C:** After the choice, run round 2 on the chosen direction: a division page, a case study, contact, mobile.
 0d. **C:** Scaffold Astro + Tailwind + shadcn in `site/`; port the content; reach parity; then switch the deployment.

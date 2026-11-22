@@ -18,14 +18,15 @@ iframe{display:block;width:100%;height:calc(100vh - 100px);border:0;margin:0 aut
 <body>
 <header>
   <strong>Homepage directions</strong>
-  <button data-src="a-studio-benchmark.html" aria-pressed="true">A · Studio Benchmark</button>
+  <button data-src="b-mission-control-v2.html" aria-pressed="true">★ B v2 · Chosen</button>
+  <button data-src="a-studio-benchmark.html">A · Studio Benchmark</button>
   <button data-src="b-mission-control.html">B · Mission Control</button>
   <button data-src="c-swiss-editorial.html">C · Swiss Editorial</button>
   <button data-src="d-trust-lab.html">D · Trust Lab</button>
   <span class="w">View:</span><button data-w="100%" aria-pressed="true">Desktop</button><button data-w="390px">Phone</button>
 </header>
 <p class="note">Same honest content in all four; only the design differs. Placeholders (founder quote, project screenshots) will be replaced with real material.</p>
-<iframe id="f" src="a-studio-benchmark.html" title="Mockup preview"></iframe>
+<iframe id="f" src="b-mission-control-v2.html" title="Mockup preview"></iframe>
 <script>
 const f=document.getElementById('f');
 document.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{f.src=b.dataset.src;document.querySelectorAll('[data-src]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
