@@ -7,7 +7,7 @@ Updated 2026-11-22 (v3, after approval of P-01 to P-18). Owner: **F** = founder,
 0b. ~~Approve P-20~~ **COMPLETED 2026-11-22.**
 0c. **C:** After the choice, run round 2 on the chosen direction: a division page, a case study, contact, mobile.
 0d. **IN PROGRESS:** Astro scaffold done and homepage ported (`site/`). Remaining: round-2 pages (division, case study, About, Insights, Contact with a real form), SEO basics, Netlify config for `site/`, parity check, then switch the deployment.
-0e. **F:** Approve P-21 (native dialog for overlays under the strict CSP).
+0e. ~~Approve P-21~~ **COMPLETED 2026-11-22.**
 
 ## Founder review
 1. ~~**F:** Review P-01 to P-18~~ **COMPLETED 2026-11-22: all approved.**

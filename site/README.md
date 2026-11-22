@@ -22,7 +22,7 @@ npm run preview  # serve the built site
 
 ## Rules
 - Only set a project `stage` the founder has confirmed (no overstated status).
-- Keep the Content-Security-Policy strict (`security.csp` in `astro.config.mjs`). Before adding a shadcn/Radix **overlay** component (Dialog, Sheet, Select, Popover), read P-21: their runtime `<style>` injection is blocked by the policy.
+- Keep the Content-Security-Policy strict (`security.csp` in `astro.config.mjs`). Before adding a shadcn/Radix **overlay** component (Dialog, Sheet, Select, Popover), follow P-21 (confirmed): build overlays on native `<dialog>`, because their runtime `<style>` injection is blocked by the policy.
 - Fonts are self-hosted via `@fontsource`; don't add remote font links.
 
 ## Status
