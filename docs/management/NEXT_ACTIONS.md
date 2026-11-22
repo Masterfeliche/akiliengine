@@ -7,7 +7,7 @@ Updated 2026-11-22 (v3, after approval of P-01 to P-18). Owner: **F** = founder,
 0b. ~~Approve P-20~~ **COMPLETED 2026-11-22.**
 0c. **C:** After the choice, run round 2 on the chosen direction: a division page, a case study, contact, mobile.
 0d. **IN PROGRESS:** Astro site in `site/`. Done: homepage, 5 capability pages, case-study layout (3 projects), About, Contact with Netlify Forms form, draft privacy notice, thank-you page. Remaining: Insights (needs real articles), SEO basics (canonical, sitemap, OG image: need domain), Netlify config for `site/`, parity check, switch deployment.
-0f. **F:** Approve P-22 (form built without React).
+0f. ~~Approve P-22~~ **COMPLETED 2026-11-22.**
 0g. **F — launch blockers in the new site:** domain; verified email/WhatsApp (Contact page); privacy notice placeholders (retention period, privacy contact, legal name/address) + legal review; founder quote and photo (About); TZS budget bands (P-11); confirm project stages and SmartSlot/AutoBill facts.
 0e. ~~Approve P-21~~ **COMPLETED 2026-11-22.**
 
