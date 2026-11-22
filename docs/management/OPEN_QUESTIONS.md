@@ -1,0 +1,39 @@
+# Open Questions for the Founder
+
+Answer inline, then move each answer into the relevant doc as CONFIRMED. Updated 2026-11-22 (v2).
+
+## Foundation
+| # | Question | Blocks |
+|---|---|---|
+| 1 | What domain will the site use (and is it registered)? | Canonical URLs, sitemap, email, launch |
+| 2 | Official email and WhatsApp/phone number to publish? | Contact page, form delivery, discovery outreach |
+| 3 | Is AkiliEngine registered (BRELA)? Legal name, TIN, business address? | Contracts, invoicing a paid assessment, privacy notice |
+| 4 | Who is on the team today? | Capability claims review (P-17), delivery capacity |
+| 5 | Your current security experience and credentials? | Which Akili Secure claims stay on the site |
+| 6 | Funding situation and monthly budget? | Investment-stage caps (P-05v2) |
+| 7 | Hosting preference: Netlify or Cloudflare Pages? | Form backend |
+
+## Products
+| # | Question | Blocks |
+|---|---|---|
+| 8 | Who owns AutoBill and SmartSlot IP: you, AkiliEngine, or the institution? Can you get it in writing? | AutoBill entering Stage R |
+| 9 | AutoBill diploma submission date; implemented vs planned features? | Timing of garage commercial work, case-study accuracy |
+| 10 | SmartSlot: what physically exists today? | Case-study accuracy |
+| 11 | Snippe: sandbox or merchant account? Networks supported? Fees? | "Connected payments" claims |
+
+## Customer discovery (new)
+| # | Question | Blocks |
+|---|---|---|
+| 12 | Who will run the interviews: you alone, or with a partner (one asks, one notes)? | Schedule, note quality |
+| 13 | Interview language: Swahili, English or both? Should I prepare a Swahili version of the guide for you to correct? | Guide finalisation |
+| 14 | Can you approach Nicas Auto Center and The Wheel Africa for discovery interviews, and are they comfortable separating that from the diploma work? (They'd be counted but flagged as "existing relationship".) | Garage sample |
+| 15 | Which areas of Dar es Salaam can you reach practically (e.g. Kariakoo for wholesale)? | Respondent recruitment |
+| 16 | Will you offer respondents anything (e.g. a short summary of findings, a free process checklist)? No cash incentives recommended | Recruitment script |
+| 17 | What weekly hours can you give to discovery during the diploma? | Timeline (6–8 weeks assumed) |
+| 18 | Assessment pricing: do you have any reference points (what local consultants or IT firms charge)? | P-15 price band after interviews |
+
+## Website and other
+| # | Question | Blocks |
+|---|---|---|
+| 19 | Do you want Swahili website content at some point? | Content plan (D-01) |
+| 20 | Approve the wording to replace the garage names on `work.html`? | P-16 when the code freeze lifts |

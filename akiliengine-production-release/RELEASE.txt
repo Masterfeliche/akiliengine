@@ -1,0 +1,4 @@
+AkiliEngine website release
+Version: 1.0.0
+Build type: Static HTML/CSS/JavaScript
+Status: Ready for domain and contact-delivery configuration

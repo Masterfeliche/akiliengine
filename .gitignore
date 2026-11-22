@@ -1,0 +1,5 @@
+# Release archives (kept on disk, not versioned)
+*.zip
+
+# Local Claude Code settings
+.claude/settings.local.json

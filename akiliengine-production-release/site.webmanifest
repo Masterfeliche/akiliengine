@@ -1,0 +1,17 @@
+{
+  "name": "AkiliEngine",
+  "short_name": "AkiliEngine",
+  "description": "Engineering Intelligence. Securing the Future.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

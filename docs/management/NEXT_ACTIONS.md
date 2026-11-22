@@ -1,0 +1,29 @@
+# Next Actions (prioritised)
+
+Updated 2026-11-22 (v3, after approval of P-01 to P-18). Owner: **F** = founder, **C** = Claude.
+
+## Now: founder review
+1. ~~**F:** Review P-01 to P-18~~ **COMPLETED 2026-11-22: all approved.**
+2. **F:** Answer [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). Most urgent for discovery: #2 contact channel, #12–17.
+3. **F:** Optional: put the interview questions into your own words before the pilot interviews (plan approved).
+4. **F:** Save the original blueprint as `docs/company/AKILIENGINE_BLUEPRINT.md`.
+
+## Next: discovery preparation (weeks 1–2)
+5. **C:** Swahili draft of the interview guide for founder correction (if wanted, Q13).
+6. **C:** Prepare a respondent tracker spreadsheet and an interview-notes template from the plan.
+7. **F:** Build the long list of 40+ candidate businesses (20+ per segment) and start outreach.
+8. **F:** Run 2 pilot interviews per segment; **C** helps revise the guide from what you learn.
+
+## Discovery (weeks 2–6)
+9. **F:** Complete 24–30 interviews; score each within 24 hours.
+10. **C:** Synthesis and a beachhead recommendation memo (week 6–7), for founder decision.
+
+## Website (approved; can run in parallel)
+11. **C:** ~~`git init` + baseline commit~~ (done 2026-11-22); Phase 0 fixes including garage-name removal (P-16), About alignment, 404 fix, readability.
+12. **C:** Capability claims review draft (P-17) once Q4–5 are answered.
+13. **C:** Domain, contact and Netlify Forms once the details exist.
+
+## Company foundation (parallel, F-led)
+14. **F:** Confirm registration, TIN, business account.
+15. **C:** Draft templates: assessment proposal, SOW, services contract, **separate case-study consent form**, security-testing authorization letter. A lawyer reviews once.
+16. **F:** Get AutoBill IP ownership confirmed in writing; complete the diploma within academic scope.
