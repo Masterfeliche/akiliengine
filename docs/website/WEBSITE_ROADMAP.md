@@ -61,3 +61,29 @@ Phase 1 copy should follow the **customer-discovery results**. Write the lead-of
 - Publish case studies without a signed, separate opt-in consent.
 - Add counters, logos or testimonials before they're real.
 - Add heavy 3D/WebGL "interactive visualisations". The current SVG diagrams achieve the effect at a fraction of the weight.
+
+---
+
+## Phase 0 progress (updated 2026-11-22)
+
+| Item | Status | Evidence |
+|---|---|---|
+| 0.1 git | **COMPLETED** | Commit `daf8cec` |
+| 0.6 404 paths | **COMPLETED** | `9c1dfa0`; verified on a local server that mimics Netlify's 404 handling at `/services/ai` (`evidence/phase0/after-404-nested-url.jpg`) |
+| 0.7 About alignment | **COMPLETED** | `f2d6f8d`; vision matches the blueprint; 6 values in a 3×2 grid |
+| 0.8 / 0.8b Garage names, AutoBill status | **COMPLETED** | `e3e5175`; no business names on any page; status reads "Diploma project (NTA Level 6) / In development" |
+| 0.9 Readability and contrast | **COMPLETED** | `44cd8b7`; before/after shots in `evidence/phase0/` |
+| 0.2–0.5 Contact, form, privacy, domain/SEO | **BLOCKED** | Founder input: Q1, Q2, Q7 |
+| 0.10 Inter font | **OPEN** | Needs a choice: self-host Inter (download font files) or use the system font stack |
+| 0.11 Claims review | **BLOCKED** | Founder input: Q4, Q5 |
+
+**0.9 details:** 87 font-size declarations raised (body copy 15–17px, uppercase labels and buttons ≥11px, form fields 16px). `--muted-2` changed to `#838b97` (≥4.86:1 on every background; was 3.70:1 on cards). Footer and breadcrumb links ≥24px tall. The Akili Edge diagram node is kept inside a 1280px viewport.
+
+**How it was verified (local Chromium):** every page at 375, 768 and 1280px; no old grey left, no diagram nodes off-screen, no tap targets under 24px outside running text; link and anchor check (0 broken); contact form and `?service=` prefill still work; no console errors from site code.
+
+**Not verified:** real phones, Safari/Firefox, screen readers, Lighthouse, the deployed host.
+
+**Known, pre-existing, unchanged:**
+- The scrolling capabilities strip makes the page's measured width larger than the screen, but the page can't be scrolled sideways.
+- On screens ≤420px wide, the Akili Edge diagram node is hidden.
+- The homepage AutoBill status label wraps to two lines on desktop.

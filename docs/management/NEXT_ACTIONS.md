@@ -19,7 +19,8 @@ Updated 2026-11-22 (v3, after approval of P-01 to P-18). Owner: **F** = founder,
 10. **C:** Synthesis and a beachhead recommendation memo (week 6–7), for founder decision.
 
 ## Website (approved; can run in parallel)
-11. **C:** ~~`git init` + baseline commit~~ (done 2026-11-22); Phase 0 fixes including garage-name removal (P-16), About alignment, 404 fix, readability.
+11. **C:** ~~git, 404 fix, garage names, About alignment, readability~~ **COMPLETED 2026-11-22** (see WEBSITE_ROADMAP, Phase 0 progress).
+11b. **F:** Decide 0.10: self-host the Inter font, or use the system font stack.
 12. **C:** Capability claims review draft (P-17) once Q4–5 are answered.
 13. **C:** Domain, contact and Netlify Forms once the details exist.
 
